@@ -57,12 +57,12 @@ Co-authored-by: Codex <noreply@openai.com>
 
 ## P06 認證 6 支
 
-- [ ] D10：兩個獨立登入中，A 帶有效 Refresh 再次 POST 登入或註冊，回 409 RELOGIN_REQUIRED，不註冊、不簽發憑證，A 的 Cookie 清除且舊憑證失效，B 仍有效。GET 或同源檢查失敗不撤銷登入。P10 驗證提示與導向，Email 重複的 409 不觸發登出。
+- [x] D10：兩個獨立登入中，A 帶有效 Refresh 再次 POST 登入或註冊，回 409 RELOGIN_REQUIRED，不註冊、不簽發憑證，A 的 Cookie 清除且舊憑證失效，B 仍有效。GET 或同源檢查失敗不撤銷登入。Email 重複回不同錯誤碼。
 
-- [ ] register、login 驗證 Email 正規化及並行重複 409、密碼 UTF-8 72 bytes 邊界、不可指定角色。註冊必須產生 Hash 且不自動登入。以 password_hash 為 NULL 的 fixture 驗證密碼登入回 401 INVALID_CREDENTIALS，不傳 NULL 給 bcrypt.compare、不建立 Refresh row、不簽發 Cookie。
-- [ ] 驗證 Cookie 屬性、JWT 600 秒、簽章與 claims、會員和 Refresh row 關聯、Stamp。getTokenStatus 不寫 DB、不延期、不輸出 Token。
-- [ ] refresh 初始 3600 秒。剩餘 1201、1200 秒不延期，1199 秒原地延至 NOW()+3600 秒，0 秒拒絕。驗證 row、字串、Hash 不變及 Cookie TTL，並行刷新不重複新增。
-- [ ] logout 僅撤銷當前登入，logoutAll 撤銷同會員全部登入，其他會員不受影響。失效登出仍清 Cookie，並行 refresh 不復活憑證。
+- [x] register、login 驗證 Email 正規化及並行重複 409、密碼 UTF-8 72 bytes 邊界、不可指定角色。註冊必須產生 Hash 且不自動登入。以 password_hash 為 NULL 的 fixture 驗證密碼登入回 401 INVALID_CREDENTIALS，不傳 NULL 給 bcrypt.compare、不建立 Refresh row、不簽發 Cookie。
+- [x] 驗證 Cookie 屬性、JWT 600 秒、簽章與 claims、會員和 Refresh row 關聯、Stamp。getTokenStatus 不寫 DB、不延期、不輸出 Token。
+- [x] refresh 初始 3600 秒。剩餘 1201、1200 秒不延期，1199 秒原地延至 NOW()+3600 秒，0 秒拒絕。驗證 row、字串、Hash 不變及 Cookie TTL，並行刷新不重複新增。
+- [x] logout 僅撤銷當前登入，logoutAll 撤銷同會員全部登入，其他會員不受影響。失效登出仍清 Cookie，並行 refresh 不復活憑證。
 
 ## P07 會員 3 支
 
@@ -82,6 +82,8 @@ Co-authored-by: Codex <noreply@openai.com>
 - [ ] 比對 [API](../docs/API.md) 全部 18 組 method/path、operationId、認證、DTO、成功與失敗回應，確認實際 HTTP 與 OpenAPI 一致。
 
 ## P10 頁面
+
+- [ ] D10 驗證登入衝突提示與導向，Email 重複的 409 不觸發登出。
 
 - [ ] 全站採 Mobile First RWD。原生 CSS 以小螢幕為預設，隨可用寬度擴展版面。逐頁檢查手機、平板與桌面，含登入恢復及錯誤頁。確認長文、圖片、表單和導覽不溢出或遮擋，觸控與鍵盤皆可完成操作。
 

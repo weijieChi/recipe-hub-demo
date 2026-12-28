@@ -31,6 +31,7 @@ interface Contract<P, Q, B> {
   summary: string;
   tags: readonly string[];
   auth: keyof typeof security;
+  beforeValidation?: RequestHandler;
   request?: { params?: P; query?: Q; body?: B };
   responses: Record<number, { description: string; schema?: z.ZodType; headers?: ResponseConfig['headers'] }>;
 }
@@ -81,6 +82,7 @@ export function registerApiRoute<P extends z.ZodObject, Q extends z.ZodObject, B
     steps.push(limiter);
     errors.add(429);
   }
+  if (route.beforeValidation) steps.push(route.beforeValidation);
   if (body) {
     steps.push(jsonBody);
     errors.add(413).add(415);

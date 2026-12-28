@@ -2,7 +2,7 @@
 
 P01–P03 的失敗嘗試、修正方式與驗證結果見 [除錯紀錄 T01–T07](TROUBLESHOOTING.md)。T02 為環境繞過，尚未確認根因。
 
-P05 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
+P06 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
 
 | 階段 | 狀態 | 依賴或注意事項 |
 |---|---|---|
@@ -11,7 +11,7 @@ P05 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 | P03 | 已完成 | 專用測試庫已套用 Migration，開發庫未變更 |
 | P04 | 已完成 | 50 筆快照、首次初始化與重跑保護，見 D12 |
 | P05 | 已完成 | 共用路由、驗證、限流、OpenAPI 3.1 與 Swagger UI |
-| P06 | 未開始 | P03、P05 |
+| P06 | 已完成 | 六支認證 API、D10、Cookie 與撤銷驗證 |
 | P07 | 未開始 | P06，無密碼會員依 D05 拒絕修改，D06 不在本輪範圍 |
 | P08 | 未開始 | P06、P07 |
 | P09 | 未開始 | P08 |
@@ -68,3 +68,9 @@ P05 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 - A／B：src/shared/api 與 middleware/api-request.ts、app、composition、套件與整合測試。每個 app 獨立建立 registry、限流器和路由。固定路徑先掛載，缺少必要認證 middleware 時註冊失敗。參見 D13、T09。
 - C：npm run lint、npm run typecheck、npm test（8 檔 39/39，含專用 PostgreSQL）、npm run build 通過。另以 Supertest 載入編譯產物確認 /openapi.json 的 paths 為空、/docs/、CSS、JS 回 200，測試路徑回 404。未進行瀏覽器視覺檢查。
 - D：僅測試使用示範端點與替代認證處理器。正式業務路由自 P06 開始，等待指示。
+
+## 2026-12-27 P06 認證
+
+- A／B：新增 Auth DTO、服務、路由、Token 工具、會員及 Refresh 資料存取，composition 註冊六支 API。Swagger UI 沿用 dev。登入與註冊依 D10 處理衝突，畫面提示留 P10。未開始 P07。
+- C：npm run lint、npm run typecheck、npm run build 通過。npm test 連續兩次 10 檔 50/50，使用 recipehub_test，清理本次 UUID 測試會員。驗證重複註冊、無密碼、JWT、Cookie、延期邊界、並行更新、撤銷及多會員隔離。編譯產物 /docs/ 和 /openapi.json 回 200，六個 operationId 相符；最後補上 Email 文件格式並以整合測試驗證。
+- D：見 T10。未在開發庫建立帳號，未實測瀏覽器互動。P07 再驗證改密碼與刪帳並行。
