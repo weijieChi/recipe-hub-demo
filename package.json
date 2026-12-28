@@ -16,8 +16,13 @@
   "type": "module",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
     "@types/node": "^24.19.5",
+    "@types/supertest": "^7.2.1",
     "eslint": "^10.17.0",
+    "supertest": "^7.3.2",
     "tsx": "^4.23.16",
     "typescript": "5.9",
     "typescript-eslint": "^8.77.0",
@@ -26,5 +31,14 @@
   "engines": {
     "node": "24.x"
   },
-  "private": true
+  "private": true,
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "morgan": "^1.12.1",
+    "winston": "^3.19.0",
+    "winston-daily-rotate-file": "^5.0.0",
+    "winston-transport": "^4.9.0",
+    "zod": "^4.6.7"
+  }
 }

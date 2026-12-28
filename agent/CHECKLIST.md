@@ -35,8 +35,8 @@ Co-authored-by: Codex <noreply@openai.com>
 
 ## P02 應用程式與日誌
 
-- [ ] 無效環境設定明確失敗且不輸出秘密。createApp 可注入依賴、使用 Supertest，不自行 listen 或 exit。
-- [ ] Morgan、Winston 與錯誤回應共用 requestId。暫存目錄驗證 Console、UTC 每日單一 JSON 檔、跨日與預設 14 天保留設定。確認敏感欄位不出現在日誌。
+- [x] 無效環境設定明確失敗且不輸出秘密。createApp 可注入依賴、使用 Supertest，不自行 listen 或 exit。
+- [x] Morgan、Winston 與錯誤回應共用 requestId。暫存目錄驗證 Console、UTC 每日單一 JSON 檔、跨日與預設 14 天保留設定。確認敏感欄位不出現在日誌。
 
 ## P03 資料與生命週期
 

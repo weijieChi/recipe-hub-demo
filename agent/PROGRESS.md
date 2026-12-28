@@ -1,11 +1,11 @@
 # 開發進度
 
-P01 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
+P02 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
 
 | 階段 | 狀態 | 依賴或注意事項 |
 |---|---|---|
 | P01 | 已完成 | 工具鏈驗收詳見下方紀錄 |
-| P02 | 未開始 | P01 |
+| P02 | 已完成 | 環境驗證、Express 工廠、HTTP 日誌及錯誤處理 |
 | P03 | 未開始 | P02，D03 已與 DATABASE §3 一致，須驗證 NULL 可寫入與讀回 |
 | P04 | 未開始 | P03，實作前確認 ISSUES 中的首次初始化規則 |
 | P05 | 未開始 | P02 的 app 與 Logger |
@@ -41,3 +41,9 @@ P01 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 - A／B：Node 24.11.1、npm 11.6.2。package.json、lockfile、ESLint 10、TS NodeNext strict、Vitest、tsx、空白憑證範例與版本檢查。測試納入型別與 lint，build 只輸出 src。未啟動 HTTP 或連線資料庫。
 - C：npm ci 成功，npm 回報 0 項漏洞。初次 lint 指出兩處 void 回傳，改用區塊後通過。tsx 在沙盒讀取 Windows 使用者資訊失敗，一般本機環境重跑 npm run check:runtime、npm run lint、npm run typecheck、npm test（1 檔 4/4）、npm run build 全通過。node dist/check-runtime.js 成功，dist 只有該 JS。
 - D：先前 RWD 規劃獨立提交。P01 隨程式提交查核與進度，P02 尚未開始。dev、start 待 Server 入口建立後加入。
+
+## 2026-12-27 P02 應用程式與日誌
+
+- A／B：新增 config、composition、app、shared/logging/logger、設定單元測試、Supertest 整合測試與 npm 依賴。D07 支援選用的單行 .env，環境變數優先。測試只選 TEST_DATABASE_URL，實際資料庫名稱防護留 P03。
+- C：首次測試發現無效 URL 例外可能含輸入，已改用 URL.parse 並去重錯誤欄位。Winston 輸出先驗證 Transport 實例。npm run lint、npm run typecheck、npm test（3 檔 14/14）、npm run build 及編譯後 composition 模組匯入通過。隔離目錄驗證 JSON Console、混合層級、UTC 跨日、14 天設定、requestId 與敏感資料排除。
+- D：僅 P02 提交。未連 DB 或常駐監聽，頁面錯誤先回純文字，P10 補模板。等待 P03 指示。
