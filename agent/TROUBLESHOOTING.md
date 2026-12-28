@@ -1,0 +1,75 @@
+# RecipeHub 除錯紀錄
+
+按錯誤訊息或階段搜尋。每次遇到值得保留的失敗，依文末格式追加。若同一問題再發生，在原條目補上新環境、嘗試與結果。規格爭議另見 [ISSUES](ISSUES.md)，階段驗收見 [PROGRESS](PROGRESS.md)。
+
+以下回溯自 2026-12-27 的開發紀錄。驗證結果屬於各階段當時的版本。
+
+## P01 開發工具 · 8d19993
+
+### T01｜ESLint 拒絕回傳 void 的簡寫箭頭函式 · 已解決
+
+- 現象：`npm run lint` 回報 `no-confusing-void-expression`，型別檢查與測試卻都通過。
+- 失敗嘗試：測試以 `() => checkRuntime(version)` 包裝預期會拋錯的呼叫。簡寫會隱含回傳 void。
+- 解法：改成 `() => { checkRuntime(version); }`，保留延遲執行及嚴格規則。P03 的 verifyDatabase 測試也採用此寫法。
+- 驗證：重新執行 lint 通過，P01 四項測試全數通過。
+
+### T02｜Windows 沙盒執行 tsx 出現 uv_os_get_passwd ENOMEM · 已繞過
+
+- 現象：`npm run check:runtime` 在 tsx 取得暫存目錄時中止，尚未執行專案的版本檢查。
+- 排查：堆疊指向 `os.userInfo()`。僅憑 ENOMEM 無法判定記憶體不足，也未確認沙盒內的底層原因。
+- 處理：取得授權後在一般 Windows 環境重跑同一指令，再執行 `node dist/check-runtime.js`。
+- 驗證：兩者均成功。沙盒內的問題仍未修復。
+
+## P02 設定與日誌 · d316185
+
+### T03｜無效 URL 例外帶出原始輸入 · 已解決
+
+- 現象：設定測試預期只顯示欄位名稱，實際收到含 input 的 `ERR_INVALID_URL`。
+- 失敗嘗試：在 Zod refine 內直接呼叫 `new URL(value)`，解析失敗會拋出例外。改用 `URL.parse` 後，APP_ORIGIN 仍被重複列出。
+- 解法：解析失敗時讓驗證回傳 false，再用 Set 去除重複欄位。錯誤訊息只組合欄位名稱。
+- 驗證：[設定測試](../tests/unit/config.test.ts) 以假值核對完整錯誤訊息。P02 共 14 項測試通過。
+
+### T04｜Winston Transport 通過 tsc 卻未通過 ESLint · 已解決
+
+- 現象：`no-unsafe-class-instance-assignment` 指向 Console 與 DailyRotateFile。
+- 失敗嘗試：改用陣列變數或逐一 logger.add 仍報錯。直接引用 winston.Transport 又觸發 TS2551。
+- 解法：[logger.ts](../src/shared/logging/logger.ts) 直接引入 winston-transport，以 instanceof 和型別守衛逐一驗證，再傳給 createLogger。
+- 驗證：lint、typecheck 通過。[整合測試](../tests/integration/app.test.ts) 驗證兩個輸出、UTC 跨日及敏感內容排除。
+
+## P03 PostgreSQL 與 Prisma · 9c9ca71
+
+### T05｜npm audit 建議的版本無法成套安裝 · 已解決
+
+- 現象：Prisma 6.19 安裝後 npm 回報四項高嚴重度警示。
+- 失敗嘗試：將 CLI、Client、adapter 一起指定為 8.0.1，adapter 回報 ETARGET。改用 7.10.1 後仍有警示，首次指定的 mysql2 3.24.7 也無法取得。
+- 解法：分別以 npm view 查詢三個套件，採用共同可用的 7.10.1。依當時稽核結果限定 effect 3.22.1、mysql2 3.26.1，詳見 [D11](DECISIONS.md)。日後升級須重新評估 overrides。
+- 驗證：安裝時稽核回報 0 項漏洞，Client 生成、Migration 與整合測試成功。
+
+### T06｜Prisma CLI 入口解析失敗，整組資料庫測試略過 · 已解決
+
+- 現象：beforeAll 失敗，11 項資料庫測試未執行。其他測試通過無法證明 Migration 成功。
+- 失敗嘗試：`require.resolve('prisma')` 指向不存在的 build/types.js。
+- 解法：執行 `node -p "require('prisma/package.json').bin"` 核對入口。[測試初始化](../tests/db.ts) 先驗證測試庫名稱，再從套件目錄定位 build/index.js 執行 migrate deploy。
+- 驗證：專用測試庫首次套用及再次執行均成功。升級 Prisma 後若再遇到 MODULE_NOT_FOUND，先核對 bin。
+
+### T07｜CHECK 約束已生效，測試卻判定失敗 · 已解決
+
+- 現象：非法來源、空白食材或步驟、錯誤到期時間共七個案例失敗。
+- 失敗嘗試：斷言 Prisma 回傳 P2004，實際 adapter 包裝為 P2039。只比對 P2039 也可能誤接受其他資料庫錯誤。
+- 解法：在 [資料庫測試](../tests/integration/database.test.ts) 精確比對 `meta.driverAdapterError.cause.originalCode` 為 PostgreSQL CHECK 違規碼 `23514`，保留交易回滾。
+- 驗證：P03 最終 5 個測試檔、29 項測試全部通過。
+
+## 新增紀錄範本
+
+只保留已脫敏的錯誤摘要。不得貼上完整連線字串、Cookie、Token、密碼、雜湊或環境檔。沒有驗證的推測須明確標註。
+
+```md
+### Txx｜可搜尋的錯誤訊息或現象 · 排查中／已繞過／已解決
+
+- 日期、階段、環境與相關檔案：
+- 重現步驟、預期與實際影響：
+- 嘗試順序與各次結果：
+- 確認原因或待驗證假設：
+- 解決步驟與採用理由：
+- 驗證指令、結果、未驗證項目與後續注意事項：
+```
