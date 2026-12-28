@@ -2,14 +2,14 @@
 
 P01–P03 的失敗嘗試、修正方式與驗證結果見 [除錯紀錄 T01–T07](TROUBLESHOOTING.md)。T02 為環境繞過，尚未確認根因。
 
-P03 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
+P04 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
 
 | 階段 | 狀態 | 依賴或注意事項 |
 |---|---|---|
 | P01 | 已完成 | 工具鏈驗收詳見下方紀錄 |
 | P02 | 已完成 | 環境驗證、Express 工廠、HTTP 日誌及錯誤處理 |
 | P03 | 已完成 | 專用測試庫已套用 Migration，開發庫未變更 |
-| P04 | 未開始 | P03，實作前確認 ISSUES 中的首次初始化規則 |
+| P04 | 已完成 | 50 筆快照、首次初始化與重跑保護，見 D12 |
 | P05 | 未開始 | P02 的 app 與 Logger |
 | P06 | 未開始 | P03、P05 |
 | P07 | 未開始 | P06，無密碼會員依 D05 拒絕修改，D06 不在本輪範圍 |
@@ -56,3 +56,9 @@ P03 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 - C：npm run lint、npm run typecheck、npm test（5 檔 29/29）、npm run build 全部通過。初次 CLI 路徑與 CHECK 錯誤碼問題已修正，使用 PostgreSQL 23514 判斷。僅 recipehub_test 套用 Migration，重跑成功，fixture 交易回滾。測試需自行提供 TEST_DATABASE_URL，本次僅注入進程環境。
 - 真實 HTTP 暫用連接埠驗證 503／200 和模擬 SIGTERM。編譯後程式以本機未開放埠驗證 9 次 retry、未 listen、關閉 DB、退出碼 1。未測強制關閉逾時分支。
 - D：開發庫未套用 Migration，未執行 Seed 或 Compose。等待 P04 指示。
+
+## 2026-12-27 P04 離線展示資料
+
+- A／B：scripts/import-recipes.ts、prisma/snapshot.ts、seed.ts、seed-data/recipes.json、Prisma 與 npm 設定、匯入及交易測試。npm run import:recipes 已實際取得 50 筆不同 ID，先驗證後以暫存檔替換。npm run db:seed 使用 tsx，需保留執行工具與原始檔。詳見 D12。
+- C：npm run lint、npm run typecheck、npm test（7 檔 33/33）、npm run build 通過。修正 T08。未提供新庫確認時 CLI 回 1。recipehub_test 在外層交易與儲存點中驗證 4/70/0/0、重跑、修改刪除及標記回滾，最終未留資料。未以 CLI 永久寫入，未測 Compose 或實際斷網瀏覽。
+- D：除錯紀錄獨立提交 d02fb8e。開發庫未修改。等待 P05 指示。

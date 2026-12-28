@@ -1,0 +1,352 @@
+[
+  {
+    "id": 1,
+    "name": "Classic Margherita Pizza",
+    "ingredients": "Pizza dough\nTomato sauce\nFresh mozzarella cheese\nFresh basil leaves\nOlive oil\nSalt and pepper to taste",
+    "instructions": "Preheat the oven to 475°F (245°C).\nRoll out the pizza dough and spread tomato sauce evenly.\nTop with slices of fresh mozzarella and fresh basil leaves.\nDrizzle with olive oil and season with salt and pepper.\nBake in the preheated oven for 12-15 minutes or until the crust is golden brown.\nSlice and serve hot.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/1.webp"
+  },
+  {
+    "id": 2,
+    "name": "Vegetarian Stir-Fry",
+    "ingredients": "Tofu, cubed\nBroccoli florets\nCarrots, sliced\nBell peppers, sliced\nSoy sauce\nGinger, minced\nGarlic, minced\nSesame oil\nCooked rice for serving",
+    "instructions": "In a wok, heat sesame oil over medium-high heat.\nAdd minced ginger and garlic, sauté until fragrant.\nAdd cubed tofu and stir-fry until golden brown.\nAdd broccoli, carrots, and bell peppers. Cook until vegetables are tender-crisp.\nPour soy sauce over the stir-fry and toss to combine.\nServe over cooked rice.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/2.webp"
+  },
+  {
+    "id": 3,
+    "name": "Chocolate Chip Cookies",
+    "ingredients": "All-purpose flour\nButter, softened\nBrown sugar\nWhite sugar\nEggs\nVanilla extract\nBaking soda\nSalt\nChocolate chips",
+    "instructions": "Preheat the oven to 350°F (175°C).\nIn a bowl, cream together softened butter, brown sugar, and white sugar.\nBeat in eggs one at a time, then stir in vanilla extract.\nCombine flour, baking soda, and salt. Gradually add to the wet ingredients.\nFold in chocolate chips.\nDrop rounded tablespoons of dough onto ungreased baking sheets.\nBake for 10-12 minutes or until edges are golden brown.\nAllow cookies to cool on the baking sheet for a few minutes before transferring to a wire rack.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/3.webp"
+  },
+  {
+    "id": 4,
+    "name": "Chicken Alfredo Pasta",
+    "ingredients": "Fettuccine pasta\nChicken breast, sliced\nHeavy cream\nParmesan cheese, grated\nGarlic, minced\nButter\nSalt and pepper to taste\nFresh parsley for garnish",
+    "instructions": "Cook fettuccine pasta according to package instructions.\nIn a pan, sauté sliced chicken in butter until fully cooked.\nAdd minced garlic and cook until fragrant.\nPour in heavy cream and grated Parmesan cheese. Stir until the cheese is melted.\nSeason with salt and pepper to taste.\nCombine the Alfredo sauce with cooked pasta.\nGarnish with fresh parsley before serving.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/4.webp"
+  },
+  {
+    "id": 5,
+    "name": "Mango Salsa Chicken",
+    "ingredients": "Chicken thighs\nMango, diced\nRed onion, finely chopped\nCilantro, chopped\nLime juice\nJalapeño, minced\nSalt and pepper to taste\nCooked rice for serving",
+    "instructions": "Season chicken thighs with salt and pepper.\nGrill or bake chicken until fully cooked.\nIn a bowl, combine diced mango, chopped red onion, cilantro, minced jalapeño, and lime juice.\nDice the cooked chicken and mix it with the mango salsa.\nServe over cooked rice.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/5.webp"
+  },
+  {
+    "id": 6,
+    "name": "Quinoa Salad with Avocado",
+    "ingredients": "Quinoa, cooked\nAvocado, diced\nCherry tomatoes, halved\nCucumber, diced\nRed bell pepper, diced\nFeta cheese, crumbled\nLemon vinaigrette dressing\nSalt and pepper to taste",
+    "instructions": "In a large bowl, combine cooked quinoa, diced avocado, halved cherry tomatoes, diced cucumber, diced red bell pepper, and crumbled feta cheese.\nDrizzle with lemon vinaigrette dressing and toss to combine.\nSeason with salt and pepper to taste.\nChill in the refrigerator before serving.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/6.webp"
+  },
+  {
+    "id": 7,
+    "name": "Tomato Basil Bruschetta",
+    "ingredients": "Baguette, sliced\nTomatoes, diced\nFresh basil, chopped\nGarlic cloves, minced\nBalsamic glaze\nOlive oil\nSalt and pepper to taste",
+    "instructions": "Preheat the oven to 375°F (190°C).\nPlace baguette slices on a baking sheet and toast in the oven until golden brown.\nIn a bowl, combine diced tomatoes, chopped fresh basil, minced garlic, and a drizzle of olive oil.\nSeason with salt and pepper to taste.\nTop each toasted baguette slice with the tomato-basil mixture.\nDrizzle with balsamic glaze before serving.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/7.webp"
+  },
+  {
+    "id": 8,
+    "name": "Beef and Broccoli Stir-Fry",
+    "ingredients": "Beef sirloin, thinly sliced\nBroccoli florets\nSoy sauce\nOyster sauce\nSesame oil\nGarlic, minced\nGinger, minced\nCornstarch\nCooked white rice for serving",
+    "instructions": "In a bowl, mix soy sauce, oyster sauce, sesame oil, and cornstarch to create the sauce.\nIn a wok, stir-fry thinly sliced beef until browned. Remove from the wok.\nStir-fry broccoli florets, minced garlic, and minced ginger in the same wok.\nAdd the cooked beef back to the wok and pour the sauce over the mixture.\nStir until everything is coated and heated through.\nServe over cooked white rice.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/8.webp"
+  },
+  {
+    "id": 9,
+    "name": "Caprese Salad",
+    "ingredients": "Tomatoes, sliced\nFresh mozzarella cheese, sliced\nFresh basil leaves\nBalsamic glaze\nExtra virgin olive oil\nSalt and pepper to taste",
+    "instructions": "Arrange alternating slices of tomatoes and fresh mozzarella on a serving platter.\nTuck fresh basil leaves between the slices.\nDrizzle with balsamic glaze and extra virgin olive oil.\nSeason with salt and pepper to taste.\nServe immediately as a refreshing salad.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/9.webp"
+  },
+  {
+    "id": 10,
+    "name": "Shrimp Scampi Pasta",
+    "ingredients": "Linguine pasta\nShrimp, peeled and deveined\nGarlic, minced\nWhite wine\nLemon juice\nRed pepper flakes\nFresh parsley, chopped\nSalt and pepper to taste",
+    "instructions": "Cook linguine pasta according to package instructions.\nIn a skillet, sauté minced garlic in olive oil until fragrant.\nAdd shrimp and cook until pink and opaque.\nPour in white wine and lemon juice. Simmer until the sauce slightly thickens.\nSeason with red pepper flakes, salt, and pepper.\nToss cooked linguine in the shrimp scampi sauce.\nGarnish with chopped fresh parsley before serving.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/10.webp"
+  },
+  {
+    "id": 11,
+    "name": "Chicken Biryani",
+    "ingredients": "Basmati rice\nChicken, cut into pieces\nOnions, thinly sliced\nTomatoes, chopped\nYogurt\nGinger-garlic paste\nBiryani masala\nGreen chilies, sliced\nFresh coriander leaves\nMint leaves\nGhee\nSalt to taste",
+    "instructions": "Marinate chicken with yogurt, ginger-garlic paste, biryani masala, and salt.\nIn a pot, sauté sliced onions until golden brown. Remove half for later use.\nLayer marinated chicken, chopped tomatoes, half of the fried onions, and rice in the pot.\nTop with ghee, green chilies, fresh coriander leaves, mint leaves, and the remaining fried onions.\nCover and cook on low heat until the rice is fully cooked and aromatic.\nServe hot, garnished with additional coriander and mint leaves.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/11.webp"
+  },
+  {
+    "id": 12,
+    "name": "Chicken Karahi",
+    "ingredients": "Chicken, cut into pieces\nTomatoes, chopped\nGreen chilies, sliced\nGinger, julienned\nGarlic, minced\nCoriander powder\nCumin powder\nRed chili powder\nGaram masala\nCooking oil\nFresh coriander leaves\nSalt to taste",
+    "instructions": "In a wok (karahi), heat cooking oil and sauté minced garlic until golden brown.\nAdd chicken pieces and cook until browned on all sides.\nAdd chopped tomatoes, green chilies, ginger, and spices. Cook until tomatoes are soft.\nCover and simmer until the chicken is tender and the oil separates from the masala.\nGarnish with fresh coriander leaves and serve hot with naan or rice.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/12.webp"
+  },
+  {
+    "id": 13,
+    "name": "Aloo Keema",
+    "ingredients": "Ground beef\nPotatoes, peeled and diced\nOnions, finely chopped\nTomatoes, chopped\nGinger-garlic paste\nCumin powder\nCoriander powder\nTurmeric powder\nRed chili powder\nCooking oil\nFresh coriander leaves\nSalt to taste",
+    "instructions": "In a pan, heat cooking oil and sauté chopped onions until golden brown.\nAdd ginger-garlic paste and sauté until fragrant.\nAdd ground beef and cook until browned. Drain excess oil if needed.\nAdd diced potatoes, chopped tomatoes, and spices. Mix well.\nCover and simmer until the potatoes are tender and the masala is well-cooked.\nGarnish with fresh coriander leaves and serve hot with naan or rice.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/13.webp"
+  },
+  {
+    "id": 14,
+    "name": "Chapli Kebabs",
+    "ingredients": "Ground beef\nOnions, finely chopped\nTomatoes, finely chopped\nGreen chilies, chopped\nCoriander leaves, chopped\nPomegranate seeds\nGinger-garlic paste\nCumin powder\nCoriander powder\nRed chili powder\nEgg\nCooking oil\nSalt to taste",
+    "instructions": "In a large bowl, mix ground beef, chopped onions, tomatoes, green chilies, coriander leaves, and pomegranate seeds.\nAdd ginger-garlic paste, cumin powder, coriander powder, red chili powder, and salt. Mix well.\nAdd an egg to bind the mixture and form into round flat kebabs.\nHeat cooking oil in a pan and shallow fry the kebabs until browned on both sides.\nServe hot with naan or mint chutney.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/14.webp"
+  },
+  {
+    "id": 15,
+    "name": "Saag (Spinach) with Makki di Roti",
+    "ingredients": "Mustard greens, washed and chopped\nSpinach, washed and chopped\nCornmeal (makki ka atta)\nOnions, finely chopped\nGreen chilies, chopped\nGinger, grated\nGhee\nSalt to taste",
+    "instructions": "Boil mustard greens and spinach until tender. Drain and blend into a coarse paste.\nIn a pan, sauté chopped onions, green chilies, and grated ginger in ghee until golden brown.\nAdd the greens paste and cook until it thickens.\nMeanwhile, knead cornmeal with water to make a dough. Roll into rotis (flatbreads).\nCook the rotis on a griddle until golden brown.\nServe hot saag with makki di roti and a dollop of ghee.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/15.webp"
+  },
+  {
+    "id": 16,
+    "name": "Japanese Ramen Soup",
+    "ingredients": "Ramen noodles\nChicken broth\nSoy sauce\nMirin\nSesame oil\nShiitake mushrooms, sliced\nBok choy, chopped\nGreen onions, sliced\nSoft-boiled eggs\nGrilled chicken slices\nNorwegian seaweed (nori)",
+    "instructions": "Cook ramen noodles according to package instructions and set aside.\nIn a pot, combine chicken broth, soy sauce, mirin, and sesame oil. Bring to a simmer.\nAdd sliced shiitake mushrooms and chopped bok choy. Cook until vegetables are tender.\nDivide the cooked noodles into serving bowls and ladle the hot broth over them.\nTop with green onions, soft-boiled eggs, grilled chicken slices, and nori.\nServe hot and enjoy the authentic Japanese ramen!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/16.webp"
+  },
+  {
+    "id": 17,
+    "name": "Moroccan Chickpea Tagine",
+    "ingredients": "Chickpeas, cooked\nTomatoes, chopped\nCarrots, diced\nOnions, finely chopped\nGarlic, minced\nCumin\nCoriander\nCinnamon\nPaprika\nVegetable broth\nOlives\nFresh cilantro, chopped",
+    "instructions": "In a tagine or large pot, sauté chopped onions and minced garlic until softened.\nAdd diced carrots, chopped tomatoes, and cooked chickpeas.\nSeason with cumin, coriander, cinnamon, and paprika. Stir to coat.\nPour in vegetable broth and bring to a simmer. Cook until carrots are tender.\nStir in olives and garnish with fresh cilantro before serving.\nServe this flavorful Moroccan dish with couscous or crusty bread.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/17.webp"
+  },
+  {
+    "id": 18,
+    "name": "Korean Bibimbap",
+    "ingredients": "Cooked white rice\nBeef bulgogi (marinated and grilled beef slices)\nCarrots, julienned and sautéed\nSpinach, blanched and seasoned\nZucchini, sliced and grilled\nBean sprouts, blanched\nFried egg\nGochujang (Korean red pepper paste)\nSesame oil\nToasted sesame seeds",
+    "instructions": "Arrange cooked white rice in a bowl.\nTop with beef bulgogi, sautéed carrots, seasoned spinach, grilled zucchini, and blanched bean sprouts.\nPlace a fried egg on top and drizzle with gochujang and sesame oil.\nSprinkle with toasted sesame seeds before serving.\nMix everything together before enjoying this delicious Korean bibimbap!\nFeel free to customize with additional vegetables or protein.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/18.webp"
+  },
+  {
+    "id": 19,
+    "name": "Greek Moussaka",
+    "ingredients": "Eggplants, sliced\nGround lamb or beef\nOnions, finely chopped\nGarlic, minced\nTomatoes, crushed\nRed wine\nCinnamon\nAllspice\nNutmeg\nOlive oil\nMilk\nFlour\nParmesan cheese\nEgg yolks",
+    "instructions": "Preheat oven to 375°F (190°C).\nSauté sliced eggplants in olive oil until browned. Set aside.\nIn the same pan, cook chopped onions and minced garlic until softened.\nAdd ground lamb or beef and brown. Stir in crushed tomatoes, red wine, and spices.\nIn a separate saucepan, make béchamel sauce: melt butter, whisk in flour, add milk, and cook until thickened.\nRemove from heat and stir in Parmesan cheese and egg yolks.\nIn a baking dish, layer eggplants and meat mixture. Top with béchamel sauce.\nBake for 40-45 minutes until golden brown. Let it cool before slicing.\nServe slices of moussaka warm and enjoy this Greek classic!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/19.webp"
+  },
+  {
+    "id": 20,
+    "name": "Butter Chicken (Murgh Makhani)",
+    "ingredients": "Chicken thighs, boneless and skinless\nYogurt\nGinger-garlic paste\nGaram masala\nKashmiri red chili powder\nTomato puree\nButter\nHeavy cream\nKasuri methi (dried fenugreek leaves)\nSugar\nSalt to taste",
+    "instructions": "Marinate chicken thighs in a mixture of yogurt, ginger-garlic paste, garam masala, and Kashmiri red chili powder.\nIn a pan, melt butter and sauté the marinated chicken until browned.\nAdd tomato puree and cook until the oil separates. Stir in heavy cream.\nSprinkle kasuri methi, sugar, and salt. Simmer until the chicken is fully cooked.\nServe this creamy butter chicken over rice or with naan for an authentic Pakistani/Indian experience.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/20.webp"
+  },
+  {
+    "id": 21,
+    "name": "Thai Green Curry",
+    "ingredients": "Chicken thighs, boneless and skinless\nGreen curry paste\nCoconut milk\nFish sauce\nSugar\nEggplant, sliced\nBell peppers, sliced\nBasil leaves\nJasmine rice for serving",
+    "instructions": "In a pot, simmer green curry paste in coconut milk.\nAdd chicken, fish sauce, and sugar. Cook until chicken is tender.\nStir in sliced eggplant and bell peppers. Simmer until vegetables are cooked.\nGarnish with fresh basil leaves.\nServe hot over jasmine rice and enjoy this Thai classic!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/21.webp"
+  },
+  {
+    "id": 22,
+    "name": "Mango Lassi",
+    "ingredients": "Ripe mango, peeled and diced\nYogurt\nMilk\nHoney\nCardamom powder\nIce cubes",
+    "instructions": "In a blender, combine diced mango, yogurt, milk, honey, and cardamom powder.\nBlend until smooth and creamy.\nAdd ice cubes and blend again until the lassi is chilled.\nPour into glasses and garnish with a sprinkle of cardamom.\nEnjoy this refreshing Mango Lassi!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/22.webp"
+  },
+  {
+    "id": 23,
+    "name": "Italian Tiramisu",
+    "ingredients": "Espresso, brewed and cooled\nLadyfinger cookies\nMascarpone cheese\nHeavy cream\nSugar\nCocoa powder",
+    "instructions": "In a bowl, whip heavy cream until stiff peaks form.\nIn another bowl, mix mascarpone cheese and sugar until smooth.\nGently fold the whipped cream into the mascarpone mixture.\nDip ladyfinger cookies into brewed espresso and layer them in a serving dish.\nSpread a layer of the mascarpone mixture over the cookies.\nRepeat layers and finish with a dusting of cocoa powder.\nChill in the refrigerator for a few hours before serving.\nIndulge in the decadence of this classic Italian Tiramisu!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/23.webp"
+  },
+  {
+    "id": 24,
+    "name": "Turkish Kebabs",
+    "ingredients": "Ground lamb or beef\nOnions, grated\nGarlic, minced\nParsley, finely chopped\nCumin\nCoriander\nRed pepper flakes\nSalt and pepper to taste\nFlatbread for serving\nTahini sauce",
+    "instructions": "In a bowl, mix ground meat, grated onions, minced garlic, chopped parsley, and spices.\nForm the mixture into kebab shapes and grill until fully cooked.\nServe the kebabs on flatbread with a drizzle of tahini sauce.\nEnjoy these flavorful Turkish Kebabs with your favorite sides.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/24.webp"
+  },
+  {
+    "id": 25,
+    "name": "Blueberry Banana Smoothie",
+    "ingredients": "Blueberries, fresh or frozen\nBanana, peeled and sliced\nGreek yogurt\nAlmond milk\nHoney\nChia seeds (optional)",
+    "instructions": "In a blender, combine blueberries, banana, Greek yogurt, almond milk, and honey.\nBlend until smooth and creamy.\nAdd chia seeds for extra nutrition and blend briefly.\nPour into a glass and enjoy this nutritious Blueberry Banana Smoothie!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/25.webp"
+  },
+  {
+    "id": 26,
+    "name": "Mexican Street Corn (Elote)",
+    "ingredients": "Corn on the cob\nMayonnaise\nCotija cheese, crumbled\nChili powder\nLime wedges",
+    "instructions": "Grill or roast corn on the cob until kernels are charred.\nBrush each cob with mayonnaise, then sprinkle with crumbled Cotija cheese and chili powder.\nServe with lime wedges for squeezing over the top.\nEnjoy this delicious and flavorful Mexican Street Corn!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/26.webp"
+  },
+  {
+    "id": 27,
+    "name": "Russian Borscht",
+    "ingredients": "Beets, peeled and shredded\nCabbage, shredded\nPotatoes, diced\nOnions, finely chopped\nCarrots, grated\nTomato paste\nBeef or vegetable broth\nGarlic, minced\nBay leaves\nSour cream for serving",
+    "instructions": "In a pot, sauté chopped onions and garlic until softened.\nAdd shredded beets, cabbage, diced potatoes, grated carrots, and tomato paste.\nPour in broth and add bay leaves. Simmer until vegetables are tender.\nServe hot with a dollop of sour cream on top.\nEnjoy the hearty and comforting flavors of Russian Borscht!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/27.webp"
+  },
+  {
+    "id": 28,
+    "name": "South Indian Masala Dosa",
+    "ingredients": "Dosa batter (fermented rice and urad dal batter)\nPotatoes, boiled and mashed\nOnions, finely chopped\nMustard seeds\nCumin seeds\nCurry leaves\nTurmeric powder\nGreen chilies, chopped\nGhee\nCoconut chutney for serving",
+    "instructions": "In a pan, heat ghee and add mustard seeds, cumin seeds, and curry leaves.\nAdd chopped onions, green chilies, and turmeric powder. Sauté until onions are golden brown.\nMix in boiled and mashed potatoes. Cook until well combined and seasoned.\nSpread dosa batter on a hot griddle to make thin pancakes.\nPlace a spoonful of the potato mixture in the center, fold, and serve hot.\nPair with coconut chutney for a delicious South Indian meal.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/28.webp"
+  },
+  {
+    "id": 29,
+    "name": "Lebanese Falafel Wrap",
+    "ingredients": "Falafel balls\nWhole wheat or regular wraps\nTomatoes, diced\nCucumbers, sliced\nRed onions, thinly sliced\nLettuce, shredded\nTahini sauce\nFresh parsley, chopped",
+    "instructions": "Warm falafel balls according to package instructions.\nPlace a generous serving of falafel in the center of each wrap.\nTop with diced tomatoes, sliced cucumbers, red onions, shredded lettuce, and fresh parsley.\nDrizzle with tahini sauce and wrap tightly.\nEnjoy this Lebanese Falafel Wrap filled with fresh and flavorful ingredients!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/29.webp"
+  },
+  {
+    "id": 30,
+    "name": "Brazilian Caipirinha",
+    "ingredients": "Cachaça (Brazilian sugarcane spirit)\nLime, cut into wedges\nGranulated sugar\nIce cubes",
+    "instructions": "In a glass, muddle lime wedges with granulated sugar to release the juice.\nFill the glass with ice cubes.\nPour cachaça over the ice and stir well.\nSip and enjoy the refreshing taste of the Brazilian Caipirinha!\nAdjust sugar and lime to suit your taste preferences.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/30.webp"
+  },
+  {
+    "id": 31,
+    "name": "Spanish Patatas Bravas",
+    "ingredients": "Potatoes, diced\nOlive oil\nGarlic, minced\nSmoked paprika\nTomato sauce\nMayonnaise\nHot sauce\nFresh parsley, chopped",
+    "instructions": "Preheat oven to 425°F (220°C).\nToss diced potatoes with olive oil, minced garlic, and smoked paprika. Roast until crispy.\nIn a small saucepan, heat tomato sauce, mayonnaise, and hot sauce. Stir until warm.\nDrizzle the sauce over the roasted potatoes and garnish with fresh parsley.\nServe these flavorful Spanish Patatas Bravas as a delicious appetizer.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/31.webp"
+  },
+  {
+    "id": 32,
+    "name": "Vietnamese Fresh Spring Rolls",
+    "ingredients": "Rice paper wrappers\nShrimp, cooked and sliced\nRice vermicelli, cooked\nLettuce leaves\nCarrots, julienned\nCucumber, julienned\nFresh mint leaves\nPeanut dipping sauce",
+    "instructions": "Dip rice paper wrappers in warm water to soften.\nLay a wrapper on a flat surface and fill with shrimp, rice vermicelli, lettuce, carrots, cucumber, and mint leaves.\nFold the sides of the wrapper and roll tightly to seal.\nServe these Vietnamese Fresh Spring Rolls with peanut dipping sauce.\nEnjoy these light and refreshing rolls as a delightful appetizer or snack.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/32.webp"
+  },
+  {
+    "id": 33,
+    "name": "Mediterranean Quinoa Salad",
+    "ingredients": "Quinoa, cooked\nCherry tomatoes, halved\nCucumber, diced\nKalamata olives, sliced\nRed onion, finely chopped\nFeta cheese, crumbled\nFresh parsley, chopped\nLemon vinaigrette dressing",
+    "instructions": "In a large bowl, combine cooked quinoa, cherry tomatoes, cucumber, olives, red onion, feta cheese, and parsley.\nDrizzle with lemon vinaigrette dressing and toss to combine.\nChill before serving. This Mediterranean Quinoa Salad is perfect as a refreshing side dish.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/33.webp"
+  },
+  {
+    "id": 34,
+    "name": "Japanese Matcha Green Tea Ice Cream",
+    "ingredients": "Heavy cream\nWhole milk\nGranulated sugar\nMatcha green tea powder\nEgg yolks",
+    "instructions": "In a saucepan, heat heavy cream, whole milk, and granulated sugar until it begins to steam.\nWhisk in matcha green tea powder until fully combined.\nIn a separate bowl, whisk egg yolks. Slowly pour the hot milk mixture into the yolks, whisking continuously.\nReturn the mixture to the saucepan and heat until it thickens. Do not boil.\nStrain the mixture and let it cool. Churn in an ice cream maker according to the manufacturer's instructions.\nFreeze until firm. Indulge in the creamy goodness of Japanese Matcha Green Tea Ice Cream!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/34.webp"
+  },
+  {
+    "id": 35,
+    "name": "Brazilian Chocolate Brigadeiros",
+    "ingredients": "Sweetened condensed milk\nCocoa powder\nUnsalted butter\nChocolate sprinkles",
+    "instructions": "In a saucepan, combine sweetened condensed milk, cocoa powder, and unsalted butter.\nCook over medium heat, stirring constantly, until the mixture thickens and pulls away from the pan.\nLet the mixture cool. Grease your hands with butter and roll into small balls.\nCoat the brigadeiros in chocolate sprinkles.\nThese Brazilian Chocolate Brigadeiros are a delightful sweet treat!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/35.webp"
+  },
+  {
+    "id": 36,
+    "name": "Mexican Chicken Enchiladas",
+    "ingredients": "Chicken breasts, cooked and shredded\nCorn tortillas\nEnchilada sauce\nBlack beans, drained and rinsed\nCorn kernels\nShredded Mexican cheese blend\nFresh cilantro, chopped\nSour cream for serving",
+    "instructions": "Preheat oven to 375°F (190°C).\nIn a bowl, mix shredded chicken with black beans, corn, and chopped cilantro.\nFill each corn tortilla with the chicken mixture and roll tightly.\nPlace the rolled enchiladas in a baking dish, cover with enchilada sauce, and sprinkle with shredded cheese.\nBake until the cheese is melted and bubbly.\nServe hot with a dollop of sour cream. Enjoy these delicious Mexican Chicken Enchiladas!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/36.webp"
+  },
+  {
+    "id": 37,
+    "name": "Thai Coconut Shrimp Curry",
+    "ingredients": "Shrimp, peeled and deveined\nCoconut milk\nRed curry paste\nFish sauce\nSugar\nBell peppers, sliced\nZucchini, sliced\nFresh basil leaves\nJasmine rice for serving",
+    "instructions": "In a pan, simmer coconut milk with red curry paste, fish sauce, and sugar.\nAdd sliced bell peppers and zucchini. Cook until vegetables are tender.\nAdd shrimp and cook until they turn pink and opaque.\nStir in fresh basil leaves.\nServe this Thai Coconut Shrimp Curry over jasmine rice for a flavorful meal.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/37.webp"
+  },
+  {
+    "id": 38,
+    "name": "Greek Spanakopita",
+    "ingredients": "Phyllo dough\nSpinach, chopped and cooked\nFeta cheese, crumbled\nOnions, finely chopped\nEggs\nOlive oil\nDill, chopped\nSalt and pepper to taste",
+    "instructions": "Preheat oven to 375°F (190°C).\nIn a bowl, mix cooked chopped spinach with crumbled feta, chopped onions, beaten eggs, olive oil, dill, salt, and pepper.\nLayer sheets of phyllo dough in a baking dish, brushing each layer with olive oil.\nSpread the spinach and feta mixture over the phyllo layers.\nTop with more phyllo layers, brushing each with olive oil.\nBake until golden brown. Slice and serve this delicious Greek Spanakopita!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/38.webp"
+  },
+  {
+    "id": 39,
+    "name": "Moroccan Couscous Salad",
+    "ingredients": "Couscous, cooked\nChickpeas, cooked\nCherry tomatoes, halved\nCucumber, diced\nRed onion, finely chopped\nFresh mint leaves, chopped\nFeta cheese, crumbled\nLemon vinaigrette dressing",
+    "instructions": "In a large bowl, combine cooked couscous, chickpeas, cherry tomatoes, cucumber, red onion, mint leaves, and crumbled feta.\nDrizzle with lemon vinaigrette dressing and toss to combine.\nChill before serving. This Moroccan Couscous Salad makes a refreshing side dish.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/39.webp"
+  },
+  {
+    "id": 40,
+    "name": "Classic Mojito",
+    "ingredients": "Fresh mint leaves\nLime, cut into wedges\nGranulated sugar\nWhite rum\nClub soda\nIce cubes",
+    "instructions": "In a glass, muddle fresh mint leaves with granulated sugar and lime wedges to release the flavors.\nAdd white rum and stir well.\nFill the glass with ice cubes and top with club soda.\nStir gently and garnish with a sprig of mint.\nSip and enjoy the classic and refreshing taste of a Mojito!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/40.webp"
+  },
+  {
+    "id": 41,
+    "name": "Caprese Bruschetta",
+    "ingredients": "Baguette, sliced\nTomatoes, diced\nFresh mozzarella, sliced\nFresh basil leaves\nBalsamic glaze\nOlive oil\nGarlic, minced\nSalt and pepper to taste",
+    "instructions": "Preheat the oven broiler.\nPlace baguette slices on a baking sheet and toast under the broiler until golden.\nIn a bowl, combine diced tomatoes, sliced fresh mozzarella, minced garlic, and chopped fresh basil.\nDrizzle with olive oil, balsamic glaze, and season with salt and pepper.\nSpoon the tomato and mozzarella mixture onto the toasted baguette slices.\nServe these delightful Caprese Bruschettas as a quick and tasty appetizer.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/41.webp"
+  },
+  {
+    "id": 42,
+    "name": "Teriyaki Chicken Stir-Fry",
+    "ingredients": "Chicken breast, thinly sliced\nBroccoli florets\nBell peppers, sliced\nCarrots, julienned\nSoy sauce\nTeriyaki sauce\nSesame oil\nGarlic, minced\nGinger, grated\nCooked rice for serving",
+    "instructions": "In a wok or skillet, heat sesame oil and sauté minced garlic and grated ginger until fragrant.\nAdd thinly sliced chicken and cook until browned.\nStir in broccoli florets, sliced bell peppers, and julienned carrots. Cook until vegetables are tender-crisp.\nPour soy sauce and teriyaki sauce over the stir-fry. Toss to combine.\nServe this quick Teriyaki Chicken Stir-Fry over cooked rice for a delicious meal.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/42.webp"
+  },
+  {
+    "id": 43,
+    "name": "Mango Avocado Salsa",
+    "ingredients": "Mango, diced\nAvocado, diced\nRed onion, finely chopped\nCilantro, chopped\nLime juice\nSalt and pepper to taste\nTortilla chips for serving",
+    "instructions": "In a bowl, combine diced mango, diced avocado, finely chopped red onion, and chopped cilantro.\nDrizzle with fresh lime juice and season with salt and pepper. Toss gently to combine.\nServe this refreshing Mango Avocado Salsa with tortilla chips for a quick and tasty snack.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/43.webp"
+  },
+  {
+    "id": 44,
+    "name": "Shrimp and Asparagus Stir-Fry",
+    "ingredients": "Shrimp, peeled and deveined\nAsparagus spears, trimmed and cut into pieces\nSoy sauce\nSesame oil\nGarlic, minced\nGinger, grated\nRed pepper flakes\nGreen onions, sliced\nCooked noodles or rice for serving",
+    "instructions": "In a wok or skillet, heat sesame oil and sauté minced garlic, grated ginger, and red pepper flakes until fragrant.\nAdd shrimp and cook until they turn pink and opaque.\nStir in asparagus pieces and cook until crisp-tender.\nPour soy sauce over the stir-fry and toss to combine.\nServe this quick Shrimp and Asparagus Stir-Fry over cooked noodles or rice.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/44.webp"
+  },
+  {
+    "id": 45,
+    "name": "Italian Margherita Pizza",
+    "ingredients": "Pizza dough\nTomatoes, thinly sliced\nFresh mozzarella, sliced\nFresh basil leaves\nOlive oil\nGarlic, minced\nSalt and pepper to taste",
+    "instructions": "Preheat the oven to the highest temperature your oven can go.\nRoll out pizza dough on a floured surface and transfer to a pizza stone or baking sheet.\nBrush the dough with olive oil and sprinkle minced garlic over the surface.\nArrange thinly sliced tomatoes and fresh mozzarella slices on the dough.\nBake until the crust is golden and the cheese is melted and bubbly.\nTop with fresh basil leaves and season with salt and pepper. Slice and serve this classic Margherita Pizza.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/45.webp"
+  },
+  {
+    "id": 46,
+    "name": "Pesto Pasta with Cherry Tomatoes",
+    "ingredients": "Penne pasta\nBasil pesto sauce\nCherry tomatoes, halved\nParmesan cheese, grated\nSalt and black pepper to taste",
+    "instructions": "Cook penne pasta according to package instructions. Drain and set aside.\nIn a pan, warm basil pesto sauce. Add cooked pasta and toss to coat evenly.\nStir in halved cherry tomatoes and cook until they soften slightly.\nSeason with salt and black pepper to taste. Garnish with grated Parmesan cheese.\nServe this quick and flavorful Pesto Pasta with Cherry Tomatoes for a delicious meal.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/46.webp"
+  },
+  {
+    "id": 47,
+    "name": "Hawaiian Chicken Skewers",
+    "ingredients": "Chicken breasts, cut into chunks\nPineapple chunks\nBell peppers, sliced\nRed onion, cut into wedges\nSoy sauce\nPineapple juice\nKetchup\nBrown sugar\nGarlic, minced\nWooden skewers, soaked in water",
+    "instructions": "Preheat the grill or grill pan.\nIn a bowl, whisk together soy sauce, pineapple juice, ketchup, brown sugar, and minced garlic to make the marinade.\nThread chicken chunks, pineapple chunks, bell pepper slices, and red onion wedges onto soaked wooden skewers.\nBrush the skewers with the marinade and grill until the chicken is cooked through.\nServe these Hawaiian Chicken Skewers with rice or as a tasty appetizer.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/47.webp"
+  },
+  {
+    "id": 48,
+    "name": "Cucumber Avocado Rolls",
+    "ingredients": "Sushi rice, seasoned\nNori sheets\nCucumber, julienned\nAvocado, sliced\nSoy sauce for dipping\nPickled ginger and wasabi for serving",
+    "instructions": "Place a sheet of nori on a bamboo sushi rolling mat.\nSpread seasoned sushi rice evenly over the nori, leaving a small border at the top.\nArrange julienned cucumber and sliced avocado along the bottom edge of the rice.\nRoll the nori tightly from the bottom, using the bamboo mat to shape the roll.\nSlice the roll into bite-sized pieces. Serve these refreshing Cucumber Avocado Rolls with soy sauce, pickled ginger, and wasabi.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/48.webp"
+  },
+  {
+    "id": 49,
+    "name": "Mediterranean Chickpea Salad",
+    "ingredients": "Canned chickpeas, drained and rinsed\nCherry tomatoes, halved\nCucumber, diced\nRed onion, finely chopped\nKalamata olives, sliced\nFeta cheese, crumbled\nOlive oil\nLemon juice\nDried oregano\nSalt and pepper to taste",
+    "instructions": "In a large bowl, combine chickpeas, cherry tomatoes, cucumber, red onion, olives, and feta cheese.\nIn a small bowl, whisk together olive oil, lemon juice, dried oregano, salt, and pepper to make the dressing.\nPour the dressing over the salad and toss gently to combine.\nChill before serving. Enjoy this quick and refreshing Mediterranean Chickpea Salad.",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/49.webp"
+  },
+  {
+    "id": 50,
+    "name": "Pineapple Coconut Smoothie",
+    "ingredients": "Pineapple chunks, fresh or frozen\nCoconut milk\nGreek yogurt\nBanana, peeled and sliced\nHoney\nIce cubes",
+    "instructions": "In a blender, combine pineapple chunks, coconut milk, Greek yogurt, banana, and honey.\nBlend until smooth and creamy.\nAdd ice cubes and blend again until the smoothie is chilled.\nPour into a glass and enjoy the tropical goodness of this Pineapple Coconut Smoothie!",
+    "imageUrl": "https://cdn.dummyjson.com/recipe-images/50.webp"
+  }
+]

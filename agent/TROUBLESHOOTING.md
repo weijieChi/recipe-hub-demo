@@ -59,6 +59,14 @@
 - 解法：在 [資料庫測試](../tests/integration/database.test.ts) 精確比對 `meta.driverAdapterError.cause.originalCode` 為 PostgreSQL CHECK 違規碼 `23514`，保留交易回滾。
 - 驗證：P03 最終 5 個測試檔、29 項測試全部通過。
 
+## P04 離線展示資料
+
+### T08｜合法 PostgreSQL 連線遭 Zod 拒絕 · 已解決
+
+- CLI 負向測試雖以 1 退出，錯誤類型卻是 ZodError，表示尚未走到目標資料庫名稱比對。
+- 原本沿用 URL.protocol 含冒號的規則。以本機假網址比對發現 Zod 的 protocol 驗證只接收協定名，移除規則尾端冒號後合法值通過。
+- 抽出 seedConfig 測試開發與測試目標、缺值及名稱不符。CLI 再測未確認新庫仍拒絕寫入，完整 33 項測試通過。
+
 ## 新增紀錄範本
 
 只保留已脫敏的錯誤摘要。不得貼上完整連線字串、Cookie、Token、密碼、雜湊或環境檔。沒有驗證的推測須明確標註。

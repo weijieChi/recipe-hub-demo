@@ -4,8 +4,8 @@
 
 - P02／P11 依 D07。建議 Compose 自動產生並保存未提供的本機展示秘密，避免固定值。未解決前不可將開發 DB 連線帶入展示容器。
 - 啟動語意已有 seeding §11 解釋。建議同步 DATABASE §9、DEPLOYMENT §6 與 ARCHITECTURE §1，區分手動匯入、本機 entrypoint 在 listen 前執行 migrate deploy 和 Seed 檢查，以及 HTTP 服務運行期間不自動寫入展示資料。REQUIREMENTS §7 的 Cloud Run 驗收依 D01 留到獨立 Repository。
-- §6.1 未定義如何證明資料庫是新建的。建議由建庫程序寫入 `recipehub.seed.v1.pending`，僅 pending 且四表皆空才初始化，交易成功改為 completed。無標記、未知標記或 pending 但已有資料時停止。是否採用？
-- P04 待確認。DATABASE §5.1 提到系統匯入 upsert，seeding §3、§6.2 只描述 Snapshot 和首次寫入。建議手動匯入只更新 Snapshot，首次 Seed 僅新增，已初始化的 DB 不同步後續 Snapshot。
+- P04 依 seeding §6.1 保留預設或 NULL 標記，明確指定新庫才可寫入，見 D12。P11 需要在首次建庫時提供此確認。
+- P04 依 seeding §3、§6.2 實作。DATABASE §5.1 提到系統匯入 upsert，seeding §3、§6.2 只描述 Snapshot 和首次寫入。建議手動匯入只更新 Snapshot，首次 Seed 僅新增，已初始化的 DB 不同步後續 Snapshot。
 - P04 可相容。依 DATABASE §1、§9 使用穩定會員與食譜 UUID，符合 seeding §4 允許的固定 ID 選項。一般註冊另產新 UUID。
 
 ## API 與測試邊界
