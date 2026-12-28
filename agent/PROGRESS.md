@@ -2,7 +2,7 @@
 
 P01–P03 的失敗嘗試、修正方式與驗證結果見 [除錯紀錄 T01–T07](TROUBLESHOOTING.md)。T02 為環境繞過，尚未確認根因。
 
-P04 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
+P05 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
 
 | 階段 | 狀態 | 依賴或注意事項 |
 |---|---|---|
@@ -10,7 +10,7 @@ P04 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 | P02 | 已完成 | 環境驗證、Express 工廠、HTTP 日誌及錯誤處理 |
 | P03 | 已完成 | 專用測試庫已套用 Migration，開發庫未變更 |
 | P04 | 已完成 | 50 筆快照、首次初始化與重跑保護，見 D12 |
-| P05 | 未開始 | P02 的 app 與 Logger |
+| P05 | 已完成 | 共用路由、驗證、限流、OpenAPI 3.1 與 Swagger UI |
 | P06 | 未開始 | P03、P05 |
 | P07 | 未開始 | P06，無密碼會員依 D05 拒絕修改，D06 不在本輪範圍 |
 | P08 | 未開始 | P06、P07 |
@@ -62,3 +62,9 @@ P04 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 - A／B：scripts/import-recipes.ts、prisma/snapshot.ts、seed.ts、seed-data/recipes.json、Prisma 與 npm 設定、匯入及交易測試。npm run import:recipes 已實際取得 50 筆不同 ID，先驗證後以暫存檔替換。npm run db:seed 使用 tsx，需保留執行工具與原始檔。詳見 D12。
 - C：npm run lint、npm run typecheck、npm test（7 檔 33/33）、npm run build 通過。修正 T08。未提供新庫確認時 CLI 回 1。recipehub_test 在外層交易與儲存點中驗證 4/70/0/0、重跑、修改刪除及標記回滾，最終未留資料。未以 CLI 永久寫入，未測 Compose 或實際斷網瀏覽。
 - D：除錯紀錄獨立提交 d02fb8e。開發庫未修改。等待 P05 指示。
+
+## 2026-12-27 P05 API 基礎
+
+- A／B：src/shared/api 與 middleware/api-request.ts、app、composition、套件與整合測試。每個 app 獨立建立 registry、限流器和路由。固定路徑先掛載，缺少必要認證 middleware 時註冊失敗。參見 D13、T09。
+- C：npm run lint、npm run typecheck、npm test（8 檔 39/39，含專用 PostgreSQL）、npm run build 通過。另以 Supertest 載入編譯產物確認 /openapi.json 的 paths 為空、/docs/、CSS、JS 回 200，測試路徑回 404。未進行瀏覽器視覺檢查。
+- D：僅測試使用示範端點與替代認證處理器。正式業務路由自 P06 開始，等待指示。

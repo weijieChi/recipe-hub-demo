@@ -1,7 +1,7 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import express from 'express';
+import { registerApiRoute } from '../../src/shared/api/register-api-route.js';
 import request from 'supertest';
 import { expect, it, vi } from 'vitest';
 import { createApp } from '../../src/app.js';
@@ -13,12 +13,16 @@ it('correlates HTTP errors and rotates JSON logs at UTC midnight without logging
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date('2026-01-01T23:59:59Z'));
   const logger = createLogger('info', dir);
-  const routes = express.Router();
-  routes.post('/api/failure', () => { throw new Error('private-marker'); });
-  const app = createApp({ logger, routes });
+  const origin = 'http://localhost';
+  const app = createApp({ logger, origin, register(api) {
+    registerApiRoute(api, {
+      method: 'post', path: '/api/failure', operationId: 'failure', summary: 'Failure',
+      tags: ['Test'], auth: 'none', responses: { 204: { description: 'No content' } },
+    }, () => { throw new Error('private-marker'); });
+  } });
   const read = (day: string) => readFileSync(join(dir, `application-2026-01-${day}.log`), 'utf8');
   try {
-    const response = await request(app).post('/api/failure?q=private-marker')
+    const response = await request(app).post('/api/failure?q=private-marker').set('Origin', origin)
       .set('Cookie', 'access_token=private-marker').set('Authorization', 'private-marker')
       .set('X-Request-Id', 'private-marker').send({ password: 'private-marker' }).expect(500);
     const id: unknown = response.headers['x-request-id'];

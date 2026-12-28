@@ -34,7 +34,7 @@ it('serves health only after readiness and drains on SIGTERM', async () => {
   });
   config.PORT = 0;
   const state = { ready: false };
-  const app = createApp({ logger, ready: () => state.ready });
+  const app = createApp({ logger, origin: config.APP_ORIGIN, ready: () => state.ready });
   const signals = new EventEmitter();
   const client = createDatabase(config.DATABASE_URL);
   const finished = once(logger, 'finish');

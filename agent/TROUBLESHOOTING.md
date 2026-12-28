@@ -67,6 +67,14 @@
 - 原本沿用 URL.protocol 含冒號的規則。以本機假網址比對發現 Zod 的 protocol 驗證只接收協定名，移除規則尾端冒號後合法值通過。
 - 抽出 seedConfig 測試開發與測試目標、缺值及名稱不符。CLI 再測未確認新庫仍拒絕寫入，完整 33 項測試通過。
 
+## P05 API 基礎
+
+### T09｜zodSchema.openapi is not a function · 已解決
+
+- 初次 HTTP 測試在建立 registry 時失敗。即使在文件生成模組呼叫 extendZodWithOpenApi，靜態 import 的錯誤 DTO 已經先建立。
+- 改由 shared/api/zod.ts 初始化擴充後匯出 z，ErrorResponse 由此入口建立。後續需要 .openapi() 的 DTO 也應由此匯入。
+- HTTP 與文件測試通過，完整 39 項通過，編譯產物可回傳 OpenAPI JSON。
+
 ## 新增紀錄範本
 
 只保留已脫敏的錯誤摘要。不得貼上完整連線字串、Cookie、Token、密碼、雜湊或環境檔。沒有驗證的推測須明確標註。

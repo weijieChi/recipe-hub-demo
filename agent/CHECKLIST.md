@@ -52,8 +52,8 @@ Co-authored-by: Codex <noreply@openai.com>
 
 ## P05 API 基礎
 
-- [ ] registerApiRoute 同步註冊 Express 與 OpenAPI 3.1，各 app registry 隔離。驗證 Zod 請求與回應分離、path 參數及 security scheme。
-- [ ] 測試同源允許與拒絕、JSON 類型及大小、限流與統一錯誤。API 404 為 JSON，204 無 body，錯誤不洩漏 stack。Swagger 排除頁面、文件及健康檢查。
+- [x] registerApiRoute 同步註冊 Express 與 OpenAPI 3.1，各 app registry 隔離。驗證 Zod 請求與回應分離、path 參數及 security scheme。
+- [x] 測試同源允許與拒絕、JSON 類型及大小、限流與統一錯誤。API 404 為 JSON，204 無 body，錯誤不洩漏 stack。Swagger 排除頁面、文件及健康檢查。
 
 ## P06 認證 6 支
 
