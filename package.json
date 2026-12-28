@@ -1,13 +1,30 @@
 {
   "name": "recipe-hub",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "RecipeHub backend portfolio project",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test:watch": "vitest",
+    "build": "tsc -p tsconfig.build.json",
+    "check:runtime": "tsx src/check-runtime.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "private": true
 }

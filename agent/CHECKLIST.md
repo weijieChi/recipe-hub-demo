@@ -30,8 +30,8 @@ Co-authored-by: Codex <noreply@openai.com>
 
 ## P01 專案工具
 
-- [ ] Node.js 24、npm、ESM、lockfile 可由 npm ci 還原，TypeScript strict 與 ESLint strict type-checked 實際涵蓋程式及測試。
-- [ ] 四個指令可執行，Vitest 至少執行一項有意義的測試，build 產物可載入。環境範例不含真實憑證。
+- [x] Node.js 24、npm、ESM、lockfile 可由 npm ci 還原，TypeScript strict 與 ESLint strict type-checked 實際涵蓋程式及測試。
+- [x] 四個指令可執行，Vitest 至少執行一項有意義的測試，build 產物可載入。環境範例不含真實憑證。
 
 ## P02 應用程式與日誌
 

@@ -1,10 +1,10 @@
 # 開發進度
 
-目前僅規劃，尚未指定實作階段。下一個建議起點為 P01。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
+P01 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
 
 | 階段 | 狀態 | 依賴或注意事項 |
 |---|---|---|
-| P01 | 未開始 | package.json 的 test 仍為佔位指令，尚缺 lint、typecheck、build |
+| P01 | 已完成 | 工具鏈驗收詳見下方紀錄 |
 | P02 | 未開始 | P01 |
 | P03 | 未開始 | P02，D03 已與 DATABASE §3 一致，須驗證 NULL 可寫入與讀回 |
 | P04 | 未開始 | P03，實作前確認 ISSUES 中的首次初始化規則 |
@@ -35,3 +35,9 @@
 決策／問題參照、下次接手位置
 ```
 規格討論補記：D07–D10 已記錄。登入／註冊衝突列為 P06、P10 邊緣案例。Query 例外與 Seed 初始標記見 ISSUES。尚未實作或測試。
+
+## 2026-12-27 P01 專案工具
+
+- A／B：Node 24.11.1、npm 11.6.2。package.json、lockfile、ESLint 10、TS NodeNext strict、Vitest、tsx、空白憑證範例與版本檢查。測試納入型別與 lint，build 只輸出 src。未啟動 HTTP 或連線資料庫。
+- C：npm ci 成功，npm 回報 0 項漏洞。初次 lint 指出兩處 void 回傳，改用區塊後通過。tsx 在沙盒讀取 Windows 使用者資訊失敗，一般本機環境重跑 npm run check:runtime、npm run lint、npm run typecheck、npm test（1 檔 4/4）、npm run build 全通過。node dist/check-runtime.js 成功，dist 只有該 JS。
+- D：先前 RWD 規劃獨立提交。P01 隨程式提交查核與進度，P02 尚未開始。dev、start 待 Server 入口建立後加入。
