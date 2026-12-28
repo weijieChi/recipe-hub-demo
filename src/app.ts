@@ -7,9 +7,10 @@ import type { AppLogger } from './shared/logging/logger.js';
 interface Dependencies {
   logger: AppLogger;
   routes?: RequestHandler;
+  ready?: () => boolean;
 }
 
-export function createApp({ logger, routes }: Dependencies) {
+export function createApp({ logger, routes, ready }: Dependencies) {
   const app = express();
   app.disable('x-powered-by');
   app.use((_req, res, next) => {
@@ -29,6 +30,9 @@ export function createApp({ logger, routes }: Dependencies) {
     return null;
   }));
   app.use(cookieParser());
+  app.get('/healthz', (_req, res) => {
+    res.set('Cache-Control', 'no-store').sendStatus(ready?.() ? 200 : 503);
+  });
   if (routes) app.use(routes);
 
   function respond(req: Request, res: Response, status: 404 | 500) {

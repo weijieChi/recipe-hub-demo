@@ -14,3 +14,4 @@
 | D08 | 使用者指示、seeding §6 | seed.ts 先檢查目標 DB、遷移、標記與資料狀態。依既有規格在交易內複查、寫入、驗數量與標記，失敗全部回滾。 |
 | D09 | 使用者指示、AUTHENTICATION §8 | Access 失效且有 Refresh Cookie 時由前端嘗試刷新一次。失效時公開首頁維持訪客，受保護頁導向登入。狀態頁更新可公開的 JWT 資訊，不顯示原文。 |
 | D10 | 使用者確認登入／註冊衝突 | 正常導覽隱藏已登入者的登入與註冊入口。通過同源檢查的登入或註冊 POST 若帶有效 Refresh Cookie，停止原操作，僅撤銷該筆 Refresh 並清除目前兩個 Cookie，回 409 RELOGIN_REQUIRED。前端顯示「操作衝突，即將登出該裝置」並導向登入頁。GET 不登出，其他登入不受影響。 |
+| D11 | P03 實作 | Prisma CLI、Client、PostgreSQL adapter 同用 7.10.1。依 npm audit 鎖定間接套件 effect 3.22.1、mysql2 3.26.1，升級時重新檢查。測試 URL 限定 recipehub_test 且不接受額外 query，再核對實際 DB 名稱後執行 migrate deploy。 |

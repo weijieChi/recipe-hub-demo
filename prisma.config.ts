@@ -1,0 +1,11 @@
+import { defineConfig } from 'prisma/config';
+import { loadEnvFile } from 'node:process';
+import { existsSync } from 'node:fs';
+
+if (existsSync('.env')) loadEnvFile();
+const url = process.env.NODE_ENV === 'test' ? process.env.TEST_DATABASE_URL : process.env.DATABASE_URL;
+export default defineConfig({
+  schema: 'prisma/schema.prisma',
+  migrations: { path: 'prisma/migrations' },
+  datasource: { url: url ?? '' },
+});

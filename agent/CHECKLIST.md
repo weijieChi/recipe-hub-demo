@@ -40,9 +40,9 @@ Co-authored-by: Codex <noreply@openai.com>
 
 ## P03 資料與生命週期
 
-- [ ] 測試啟動前檢查 NODE_ENV=test、TEST_DATABASE_URL 及實際 current_database() 為 recipehub_test。缺值、誤指開發庫或展示庫必須在寫入前中止，禁止回退至 DATABASE_URL。
-- [ ] 專用 PostgreSQL 套用 Migration、單 worker 隔離 fixture。驗證四張業務表、Unique、CHECK、索引、FK 及級聯。created_by_id 有索引無 FK，刪會員保留食譜及作者 ID。password_hash 可空。
-- [ ] DB 未就緒時有限重試及退避，失敗非零退出，就緒才 listen。驗證健康檢查、SIGTERM 停止收件與限時釋放資源。
+- [x] 測試啟動前檢查 NODE_ENV=test、TEST_DATABASE_URL 及實際 current_database() 為 recipehub_test。缺值、誤指開發庫或展示庫必須在寫入前中止，禁止回退至 DATABASE_URL。
+- [x] 專用 PostgreSQL 套用 Migration、單 worker 隔離 fixture。驗證四張業務表、Unique、CHECK、索引、FK 及級聯。created_by_id 有索引無 FK，刪會員保留食譜及作者 ID。password_hash 可空。
+- [x] DB 未就緒時有限重試及退避，失敗非零退出，就緒才 listen。驗證健康檢查、SIGTERM 停止收件與限時釋放資源。
 
 ## P04 離線展示資料
 

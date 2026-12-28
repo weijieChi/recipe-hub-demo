@@ -1,12 +1,12 @@
 # 開發進度
 
-P02 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
+P03 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
 
 | 階段 | 狀態 | 依賴或注意事項 |
 |---|---|---|
 | P01 | 已完成 | 工具鏈驗收詳見下方紀錄 |
 | P02 | 已完成 | 環境驗證、Express 工廠、HTTP 日誌及錯誤處理 |
-| P03 | 未開始 | P02，D03 已與 DATABASE §3 一致，須驗證 NULL 可寫入與讀回 |
+| P03 | 已完成 | 專用測試庫已套用 Migration，開發庫未變更 |
 | P04 | 未開始 | P03，實作前確認 ISSUES 中的首次初始化規則 |
 | P05 | 未開始 | P02 的 app 與 Logger |
 | P06 | 未開始 | P03、P05 |
@@ -47,3 +47,10 @@ P02 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 - A／B：新增 config、composition、app、shared/logging/logger、設定單元測試、Supertest 整合測試與 npm 依賴。D07 支援選用的單行 .env，環境變數優先。測試只選 TEST_DATABASE_URL，實際資料庫名稱防護留 P03。
 - C：首次測試發現無效 URL 例外可能含輸入，已改用 URL.parse 並去重錯誤欄位。Winston 輸出先驗證 Transport 實例。npm run lint、npm run typecheck、npm test（3 檔 14/14）、npm run build 及編譯後 composition 模組匯入通過。隔離目錄驗證 JSON Console、混合層級、UTC 跨日、14 天設定、requestId 與敏感資料排除。
 - D：僅 P02 提交。未連 DB 或常駐監聽，頁面錯誤先回純文字，P10 補模板。等待 P03 指示。
+
+## 2026-12-27 P03 資料與生命週期
+
+- A／B：Prisma 7.10.1 四表與 SQL CHECK、DB adapter、app 健康檢查、composition、server、測試隔離與 npm scripts。生成的 Client 不提交，postinstall 產生。兩個 CLI 間接依賴鎖定修補版本，安裝稽核 0 項漏洞。
+- C：npm run lint、npm run typecheck、npm test（5 檔 29/29）、npm run build 全部通過。初次 CLI 路徑與 CHECK 錯誤碼問題已修正，使用 PostgreSQL 23514 判斷。僅 recipehub_test 套用 Migration，重跑成功，fixture 交易回滾。測試需自行提供 TEST_DATABASE_URL，本次僅注入進程環境。
+- 真實 HTTP 暫用連接埠驗證 503／200 和模擬 SIGTERM。編譯後程式以本機未開放埠驗證 9 次 retry、未 listen、關閉 DB、退出碼 1。未測強制關閉逾時分支。
+- D：開發庫未套用 Migration，未執行 Seed 或 Compose。等待 P04 指示。
