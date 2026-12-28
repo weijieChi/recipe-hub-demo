@@ -1,0 +1,16 @@
+# 技術決策紀錄
+
+只記錄已確認的決策與適用範圍。提案保留在 [ISSUES](ISSUES.md)。變更決策時保留原紀錄並註明取代關係。
+
+| 編號 | 依據 | 決策與影響 |
+|---|---|---|
+| D01 | 使用者指定展示方式 | 主專案以本機 Compose 一鍵啟動為交付目標。Cloud Run 另建 Repository，本輪不部署、不製作預置 PGDATA。 |
+| D02 | 使用者指定開發環境、TESTING §1 | 開發用 recipehub，整合測試只用 recipehub_test。展示 DB 位於獨立 Compose 網路與 Volume。即使名稱相同也不可共用開發連線。 |
+| D03 | 使用者指定、DATABASE §3 | password_hash 允許 NULL，預留未來 OAuth。一般註冊與四個 Seed 帳號仍需密碼雜湊。未實作 OAuth，不增加表。 |
+| D04 | 使用者指定 Git 共同作者 | 保留原 Git Author，每階段提交加入 Co-authored-by 尾註，格式見查核表。 |
+| D05 | 使用者確認無密碼帳號行為 | MVP 中，password_hash 為 NULL 時，密碼登入及已認證的修改密碼請求均沿用登入帳密錯誤的 401 INVALID_CREDENTIALS 與相同訊息，不變更憑證。已有密碼但舊密碼錯誤仍為 400 INVALID_CURRENT_PASSWORD。 |
+| D06 | 使用者提出的未來流程，排除於 MVP | 未來無本地密碼的會員顯示「設定新密碼」，不要求舊密碼。送出後須重新完成 OAuth 身分驗證，後端確認為同一會員後才可建立密碼雜湊。本輪不新增入口、API 或 OAuth 流程。 |
+| D07 | 使用者指定本機設定 | .env 可省略，缺少時由 Compose 提供設定。存在時先檢查格式，啟動前驗證實際生效值，錯誤停止並提示欄位，不輸出值。README 說明。 |
+| D08 | 使用者指示、seeding §6 | seed.ts 先檢查目標 DB、遷移、標記與資料狀態。依既有規格在交易內複查、寫入、驗數量與標記，失敗全部回滾。 |
+| D09 | 使用者指示、AUTHENTICATION §8 | Access 失效且有 Refresh Cookie 時由前端嘗試刷新一次。失效時公開首頁維持訪客，受保護頁導向登入。狀態頁更新可公開的 JWT 資訊，不顯示原文。 |
+| D10 | 使用者確認登入／註冊衝突 | 正常導覽隱藏已登入者的登入與註冊入口。通過同源檢查的登入或註冊 POST 若帶有效 Refresh Cookie，停止原操作，僅撤銷該筆 Refresh 並清除目前兩個 Cookie，回 409 RELOGIN_REQUIRED。前端顯示「操作衝突，即將登出該裝置」並導向登入頁。GET 不登出，其他登入不受影響。 |

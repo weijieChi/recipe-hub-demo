@@ -1,0 +1,19 @@
+recipe-hub/
+├── AGENTS.md
+├── .gitignore
+├── package.json
+├── README.md                    # 後續撰寫
+├── docs/
+│   ├── REQUIREMENTS.md
+│   ├── ARCHITECTURE.md
+│   ├── DATABASE.md
+│   ├── API.md
+│   ├── API-CONVENTIONS.md
+│   ├── AUTHENTICATION.md
+│   ├── TESTING.md
+│   └── DEPLOYMENT.md
+├── PLANS.md                     # 後續依需求建立
+└── PROGRESS.md                  # 後續依需求建立
+
+完整建議的實作目錄請參見 docs/ARCHITECTURE.md。
+此版本包含規格文件與初始 package.json，尚未實作程式。
