@@ -13,7 +13,7 @@
 | P07 | 未開始 | P06，無密碼會員依 D05 拒絕修改，D06 不在本輪範圍 |
 | P08 | 未開始 | P06、P07 |
 | P09 | 未開始 | P08 |
-| P10 | 未開始 | P06–P09 |
+| P10 | 未開始 | P06–P09，所有前端頁面依 REQUIREMENTS §5 採 Mobile First RWD |
 | P11 | 未開始 | P01–P10，確認 Compose 首次初始化方式 |
 
 先前以 psql 驗證兩個資料庫登入及暫存表讀寫並回滾。尚未驗證 Prisma Migration、Seed、應用程式或 Compose。本次規劃未執行 npm 驗收。

@@ -26,7 +26,7 @@
 | P07 | 本人查詢、改密碼、刪帳號及撤銷競態 | API 的 Users、TESTING §2.3 | 3 |
 | P08 | 食譜列表、詳情、新增、修改、刪除，含收藏狀態 | API 的 Recipes、TESTING §2.5 | 5 |
 | P09 | 收藏列表、新增、移除及未收藏食譜查詢，完整契約比對 | API 的 Favorites 與 listUnfavoritedRecipes、TESTING §2.6–2.7 | 4 |
-| P10 | Handlebars 頁面、Fetch、登入恢復與行動版操作 | REQUIREMENTS §5、ARCHITECTURE §6、AUTHENTICATION §8 | 0 |
+| P10 | 全站 Mobile First RWD、Handlebars 頁面、Fetch、登入恢復 | REQUIREMENTS §5、ARCHITECTURE §6、AUTHENTICATION §8 | 0 |
 | P11 | Compose 獨立 DB、乾淨 clone 啟動、持久化、完整回歸與 README | seeding §7–9、DEPLOYMENT 本機段落、TESTING §2.8 | 0 |
 
 P03 可用隔離 fixture 驗證資料約束，P06–P10 的測試也應可獨立建立 fixture。P04 的標記決策不應迫使其他功能依賴展示帳號。P05 用測試專用路由驗證註冊機制，不在產品新增示範 API。
