@@ -2,7 +2,7 @@
 
 P01–P03 的失敗嘗試、修正方式與驗證結果見 [除錯紀錄 T01–T07](TROUBLESHOOTING.md)。T02 為環境繞過，尚未確認根因。
 
-P09 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
+P10 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
 
 | 階段 | 狀態 | 依賴或注意事項 |
 |---|---|---|
@@ -15,7 +15,7 @@ P09 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 | P07 | 已完成 | 本人查詢、改密碼、刪帳與撤銷競態，D05、D15 |
 | P08 | 已完成 | 食譜五支 API、收藏狀態與作者權限 |
 | P09 | 已完成 | 收藏、未收藏、18 支 API 契約 |
-| P10 | 未開始 | P06–P09，所有前端頁面依 REQUIREMENTS §5 採 Mobile First RWD |
+| P10 | 已完成 | P06–P09，所有前端頁面依 REQUIREMENTS §5 採 Mobile First RWD |
 | P11 | 未開始 | P01–P10，確認 Compose 首次初始化方式 |
 
 先前以 psql 驗證兩個資料庫登入及暫存表讀寫並回滾。尚未驗證 Prisma Migration、Seed、應用程式或 Compose。本次規劃未執行 npm 驗收。
@@ -103,3 +103,10 @@ P09 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 - A／B：Favorites 模組及共用食譜查詢，固定路徑先註冊。本人收藏依收藏時間排序，未收藏依食譜時間排序。覆蓋五次並行新增、重複取消、不同會員隔離、搜尋分頁、同源及錯誤回應。
 - C：lint、typecheck、npm test（recipehub_test，14 檔 70/70）、build 通過。以 /openapi.json 比對 18 支 method、path、operationId、認證、參數、請求及回應欄位、狀態碼，配合 HTTP 整合測試。未逐支注入所有 500 故障。
 - D：未修改資料表、開發資料或人類文件。瀏覽器互動與 Mobile First RWD 留 P10。
+
+## P10 Mobile First RWD
+
+- A／B：獨立 Page Router 共用服務，新增 Handlebars 模板、本地 SVG、CSS 與 Fetch。本人清單由 DB 篩選，Token 狀態共用顯示欄位。啟動日誌加入首頁。無新增 JSON API、無變更資料表或人類文件。
+- C：lint、typecheck、build 成功，recipehub_test 完整測試兩次 16 檔 77/77。SSR 測試驗證錯誤、權限、跳脫、狀態頁無秘密及 GET 不延期。瀏覽器邏輯單元測試驗證 D05、D10、並行刷新、重試與登出順序。
+- 臨時 Edge 無頭測試以 320、768、1440px 檢查頁面無水平溢出，含模擬 500 模板及恢復頁。鍵盤開關選單、觸控註冊登入、建立與編輯長文、缺圖及壞圖、收藏失敗及成功、登入恢復、刪食譜、改密碼重登、刪帳通過。最終無腳本錯誤。測試資料已清理，未使用實機或其他瀏覽器。
+- D：見 T15。未初始化開發庫展示資料。臨時工具僅在忽略的 .cache 內。P11 尚未開始。

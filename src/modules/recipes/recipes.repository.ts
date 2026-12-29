@@ -14,13 +14,14 @@ const select = { id: true, name: true };
 
 export function recipesRepository(db: PrismaClient) {
   return {
-    async list({ page, pageSize, q, sort }: ListQuery, viewer?: string, favorited?: boolean) {
+    async list({ page, pageSize, q, sort }: ListQuery, viewer?: string, favorited?: boolean, author?: string) {
       const join = favorited ? Prisma.sql`JOIN favorites fav ON fav.recipe_id = r.id AND fav.user_id = ${viewer}::uuid`
         : Prisma.empty;
       const search = q ? Prisma.sql`strpos(lower(r.name), lower(${q})) > 0` : Prisma.sql`TRUE`;
       const exclude = favorited === false ? Prisma.sql`AND NOT EXISTS (
         SELECT 1 FROM favorites f WHERE f.recipe_id = r.id AND f.user_id = ${viewer}::uuid)` : Prisma.empty;
-      const filter = Prisma.sql`WHERE ${search} ${exclude}`;
+      const owned = author ? Prisma.sql`AND r.created_by_id = ${author}::uuid AND r.source = 'user'` : Prisma.empty;
+      const filter = Prisma.sql`WHERE ${search} ${exclude} ${owned}`;
       const order = favorited ? Prisma.sql`fav.created_at DESC, fav.id DESC`
         : sort === 'random' ? Prisma.sql`random()` : Prisma.sql`r.created_at DESC, r.id DESC`;
       const [counts, items] = await db.$transaction([

@@ -1,4 +1,5 @@
 import { createApp } from './app.js';
+import { pageRouter } from './pages.js';
 import { loadConfig } from './config.js';
 import { createLogger } from './shared/logging/logger.js';
 import { createDatabase } from './shared/db/prisma.js';
@@ -22,12 +23,15 @@ export function createApiModules(db: ReturnType<typeof createDatabase>, config: 
   const service = authService(users, refreshRepository(db), config.JWT_SECRET, config.BCRYPT_ROUNDS);
   const routes = authRoutes(service, logger, config.APP_ORIGIN.startsWith('https://'));
   const members = usersService(users, config.BCRYPT_ROUNDS);
-  return { auth: routes.auth, register(api: Api) {
+  const recipes = recipesRepository(db);
+  const catalog = recipesService(recipes);
+  const favorites = favoritesService(favoritesRepository(db), recipes);
+  const pages = pageRouter(routes.auth['optional-access'], catalog, members, favorites);
+  return { auth: routes.auth, pages, register(api: Api) {
     routes.register(api);
     registerUsers(api, members, routes.clear, logger);
-    const recipes = recipesRepository(db);
-    registerFavorites(api, favoritesService(favoritesRepository(db), recipes));
-    registerRecipes(api, recipesService(recipes));
+    registerFavorites(api, favorites);
+    registerRecipes(api, catalog);
   } };
 }
 

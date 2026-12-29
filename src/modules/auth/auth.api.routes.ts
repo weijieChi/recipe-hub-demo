@@ -12,7 +12,7 @@ const cookies = z.object({
   access_token: z.string().optional().catch(undefined),
   refresh_token: z.string().optional().catch(undefined),
 });
-function read(req: Request) {
+export function read(req: Request) {
   const values: unknown = req.cookies;
   return cookies.parse(values);
 }
@@ -144,11 +144,14 @@ export function authRoutes(service: AuthService, logger: AppLogger, secure: bool
       summary: '查詢 Access Token 狀態', auth: 'access',
       responses: { 200: { description: '有效的登入憑證', schema: statusResponse } },
     }, ({ res }) => {
-      const { jti, iat, exp } = authenticated(res).claims;
-      return { type: 'JWT', jti, issuedAt: new Date(iat * 1000).toISOString(),
-        expiresAt: new Date(exp * 1000).toISOString(), valid: true,
-        upstreamRefreshTokenValid: true, securityStampVerified: true };
+      return tokenStatus(authenticated(res));
     });
   }
   return { auth: { access: access(false), 'optional-access': access(true), refresh }, register, clear };
+}
+
+export function tokenStatus({ claims: { jti, iat, exp } }: Session) {
+  return { type: 'JWT', jti, issuedAt: new Date(iat * 1000).toISOString(),
+    expiresAt: new Date(exp * 1000).toISOString(), valid: true,
+    upstreamRefreshTokenValid: true, securityStampVerified: true };
 }

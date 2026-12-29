@@ -1,0 +1,7 @@
+<section class="panel"><h1>{{title}}</h1>
+<form method="post" data-form="{{#if register}}register{{else}}login{{/if}}">
+{{#if register}}<label>名稱<input required name="name" autocomplete="nickname" maxlength="100"></label>{{/if}}
+<label>電子郵件<input required type="email" name="email" autocomplete="username" maxlength="254"></label>
+<label>密碼<input required type="password" name="password" autocomplete="{{#if register}}new-password{{else}}current-password{{/if}}"></label>
+<button>{{#if register}}註冊{{else}}登入{{/if}}</button></form>
+{{#if register}}已有帳號？ <a href="/auth/login">登入</a>{{else}}還沒有帳號？ <a href="/auth/register">註冊</a>{{/if}}</section>

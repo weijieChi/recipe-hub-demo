@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} · RecipeHub</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="module" src="/assets/site.js"></script>
+</head>
+<body {{#if recover}}data-restore="{{#if protectedPage}}private{{else}}public{{/if}}"{{/if}}>
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 19h32q-1 14-16 14T4 19Z" fill="#fdba59"/><path d="M14 36h12M11 13c5-5-4-5 1-10m8 10c5-5-4-5 1-10m8 10c5-5-4-5 1-10"/></svg>RecipeHub</a>
+<button class="menu light" aria-controls="nav" aria-expanded="false">☰ 選單</button>
+<nav id="nav"><a href="/">首頁</a>
+{{#if signedIn}}<a href="/favorites">我的收藏</a><a href="/recipes/new">建立食譜</a><a href="/auth/status">Token 狀態</a><a href="/users/me">個人帳號</a><button class="light" data-action="logout">登出</button>
+{{else}}<a href="/auth/login">登入</a><a class="btn" href="/auth/register">註冊</a>{{/if}}</nav>
+</div></header>
+<div id="notice" role="alert" hidden></div>
+<main class="wrap">{{{body}}}</main>
+<footer class="wrap">RecipeHub <span>・</span> 每天，好好吃飯。</footer>
+</body></html>

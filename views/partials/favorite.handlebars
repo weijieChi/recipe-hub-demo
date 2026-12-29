@@ -1,0 +1,1 @@
+{{#if @root.signedIn}}<button data-action="favorite" data-id="{{id}}" aria-pressed="{{isFavorited}}" class="light">{{#if isFavorited}}♥ 已收藏{{else}}♡ 收藏{{/if}}</button>{{else}}<a class="muted" href="/auth/login">♡ 登入後收藏</a>{{/if}}

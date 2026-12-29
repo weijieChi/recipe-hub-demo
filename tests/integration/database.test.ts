@@ -63,7 +63,7 @@ it('serves health only after readiness and drains on SIGTERM', async () => {
     if (!address || typeof address === 'string') throw new Error('Missing TCP address');
     const base = 'http://localhost:' + String(address.port);
     expect(info).toHaveBeenCalledWith('server.listening', {
-      port: address.port, swaggerUrl: base + '/docs/', openApiUrl: base + '/openapi.json', healthUrl: base + '/healthz',
+      port: address.port, homeUrl: base + '/', swaggerUrl: base + '/docs/', openApiUrl: base + '/openapi.json', healthUrl: base + '/healthz',
     });
     await request(running.server).get('/healthz').expect(200);
     signals.emit('SIGTERM');

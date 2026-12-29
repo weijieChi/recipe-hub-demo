@@ -1,0 +1,6 @@
+<form method="post" data-form="recipe" data-id="{{id}}">
+<label>食譜名稱<input name="name" value="{{name}}" maxlength="160" required></label>
+<label>食材<textarea name="ingredients" rows="6" maxlength="10000" placeholder="每行一項食材與份量" required>{{ingredients}}</textarea></label>
+<label>料理步驟<textarea name="instructions" rows="8" maxlength="10000" placeholder="依序寫下料理步驟" required>{{instructions}}</textarea></label>
+<label>圖片網址（選填）<input name="imageUrl" type="url" pattern="https://.+" placeholder="https://" value="{{imageUrl}}" maxlength="2048"></label>
+<button>{{#if id}}儲存修改{{else}}建立食譜{{/if}}</button></form>

@@ -4,6 +4,10 @@ import type { recipesRepository } from './recipes.repository.js';
 
 export function recipesService(repo: ReturnType<typeof recipesRepository>) {
   return {
+    async mine(query: Omit<ListQuery, 'sort'>, viewer: string) {
+      const { items, total } = await repo.list({ ...query, sort: 'recent' }, viewer, undefined, viewer);
+      return { items, total, totalPages: Math.ceil(total / query.pageSize) };
+    },
     async list(query: ListQuery, viewer?: string) {
       const { items, total } = await repo.list(query, viewer);
       const { page, pageSize } = query;

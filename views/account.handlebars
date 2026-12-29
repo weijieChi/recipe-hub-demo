@@ -1,0 +1,7 @@
+<section class="panel"><h1>個人帳號</h1><h2>{{user.name}}</h2><p>{{user.email}}</p><p>{{user.role}} · 加入於 {{user.createdAt}}</p>
+<a href="/recipes/mine">我建立的食譜 →</a><hr><h2>修改密碼</h2>
+<form method="post" data-form="password">
+<label>舊密碼<input type="password" name="currentPassword" autocomplete="current-password" required></label>
+<label>新密碼<input type="password" name="newPassword" autocomplete="new-password" required></label>
+<button>修改密碼並重新登入</button></form>
+<hr><div class="actions"><button class="light" data-action="logout-all">登出所有裝置</button><button class="danger" data-action="delete">刪除帳號</button></div></section>

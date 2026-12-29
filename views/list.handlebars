@@ -1,0 +1,25 @@
+<section class="{{#if home}}hero{{else}}intro{{/if}}">
+<div>{{#if home}}<p class="eyebrow">RECIPEHUB &nbsp; / &nbsp; DAILY KITCHEN</p><h1>今天，吃什麼<span>？</span></h1>
+{{else}}<h1>{{title}}</h1>{{/if}}
+<form method="get" class="search" role="search">
+{{#if home}}<input type="hidden" name="sort" value="recent">{{/if}}
+<input type="hidden" name="pageSize" value="{{pageSize}}">
+<input name="q" aria-label="搜尋食譜名稱" placeholder="搜尋食譜名稱…" maxlength="160" value="{{q}}" type="search"><button>搜尋</button>
+</form></div>
+{{#if home}}<img src="/assets/noodles.svg" alt="">{{/if}}
+</section>
+<div class="row heading">
+{{#if home}}<h2>{{title}}</h2><div class="actions"><a class="btn light" href="{{randomUrl}}">↻ {{#if random}}再隨機推薦{{else}}隨機推薦{{/if}}</a>
+{{#if random}}<a href="{{recentUrl}}">最新食譜 →</a>{{/if}}</div>{{/if}}
+{{#if favorites}}<div class="actions"><a class="btn {{#unless saved}}light{{/unless}}" href="/favorites">已收藏</a><a class="btn {{#if saved}}light{{/if}}" href="/favorites/unfavorited">尚未收藏</a></div>{{/if}}
+{{#if mine}}<a class="btn" href="/recipes/new">＋ 建立食譜</a>{{/if}}
+{{#unless random}}<small>共 {{total}} 道食譜</small>{{/unless}}</div>
+{{#if q}}<p>「{{q}}」的搜尋結果 · <a href="?">清除搜尋</a></p>{{/if}}
+<div class="grid">{{#each items}}<article>
+<a class="card" href="/recipes/{{id}}">{{> photo}}<h3>{{name}}</h3></a>
+<div class="row"><small>{{creatorName}}</small>{{> favorite}}</div>
+{{#if @root.mine}}{{> manage}}{{/if}}</article>
+{{else}}<div class="empty"><h2>{{#if q}}找不到符合的食譜{{else}}這裡還沒有食譜{{/if}}</h2>
+{{#if q}}試試其他關鍵字。{{else}}{{#if favorites}}<a href="/">去探索食譜 →</a>{{else}}<a href="/recipes/new">建立第一道食譜 →</a>{{/if}}{{/if}}</div>{{/each}}</div>
+{{#unless random}}<div class="actions pager">{{#if previous}}<a class="btn light" href="{{previous}}">上一頁</a>{{/if}}
+{{#if totalPages}}第 {{current}} 頁 · 共 {{totalPages}} 頁{{/if}}{{#if next}}<a class="btn light" href="{{next}}">下一頁</a>{{/if}}</div>{{/unless}}

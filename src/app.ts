@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import cookieParser from 'cookie-parser';
+import { engine } from 'express-handlebars';
 import express, { type Request, type Response, type NextFunction } from 'express';
 import swagger from 'swagger-ui-express';
 import { createApi, type Api, type AuthHandlers } from './shared/api/register-api-route.js';
@@ -9,6 +10,7 @@ import morgan from 'morgan';
 import type { AppLogger } from './shared/logging/logger.js';
 
 interface Dependencies {
+  pages?: express.Router;
   logger: AppLogger;
   register?: (api: Api) => void;
   origin: string;
@@ -16,8 +18,13 @@ interface Dependencies {
   ready?: () => boolean;
 }
 
-export function createApp({ logger, register, origin, auth, ready }: Dependencies) {
+export function createApp({ logger, register, origin, auth, ready, pages }: Dependencies) {
   const app = express();
+  const render = engine();
+  app.engine('handlebars', (file, options, callback) => {
+    void render(file, options, callback).catch(callback);
+  });
+  app.set('view engine', 'handlebars');
   app.disable('x-powered-by');
   app.use((_req, res, next) => {
     res.set('X-Request-Id', randomUUID());
@@ -49,6 +56,8 @@ export function createApp({ logger, register, origin, auth, ready }: Dependencie
     next();
   });
   app.use(api.fixed, api.dynamic);
+  app.use('/assets', express.static('public'));
+  if (pages) app.use(pages);
 
   function respond(req: Request, res: Response, error: ApiError) {
     const requestId = res.getHeader('X-Request-Id');
@@ -57,7 +66,7 @@ export function createApp({ logger, register, origin, auth, ready }: Dependencie
     if (/^\/api(?:\/|$)/i.test(req.path)) {
       res.json(errorResponse.parse({ code, message, requestId }));
     } else {
-      res.type('text').send(message);
+      res.render('error', { title: message, status, requestId, recover: false });
     }
   }
 

@@ -82,6 +82,7 @@ export async function startServer(
     if (config.NODE_ENV !== 'production' && origin.protocol === 'http:') origin.port = String(port);
     logger.info('server.listening', {
       port,
+      homeUrl: new URL('/', origin).href,
       swaggerUrl: new URL('/docs/', origin).href,
       openApiUrl: new URL('/openapi.json', origin).href,
       healthUrl: new URL('/healthz', origin).href,

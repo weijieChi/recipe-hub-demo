@@ -13,7 +13,7 @@
 - P06／P10 登入與註冊衝突已定案，見 D10。待人類同步 API §4.1、§5.1–2、AUTHENTICATION 與 TESTING。註冊時依錯誤碼區分 RELOGIN_REQUIRED 與 EMAIL_ALREADY_EXISTS，後者不可觸發登出。
 - P05／P10 使用者希望忽略未定義 Query，與 API-CONVENTIONS §2 的嚴格 Query 驗證需同步。建議已知參數值錯誤或重複時 API 回 400 ErrorResponse，SSR 以 400 呈現統一錯誤頁。P09 依 API §4.6 明確拒絕收藏及未收藏列表的 sort。
 - P07 已補測同時以同一舊密碼改密碼，驗證舊版本的請求不能覆寫先完成的變更。AUTHENTICATION §4、§6 與 TESTING §2.2–3 已涵蓋其他憑證競態，尚未明列此情境。
-- P08 已補測 API §4.6 的子字串搜尋，百分號及底線按字面比對。P10 補測公開頁帶失效 Access 時，API 仍匿名回應，SSR 的一次恢復失敗後維持訪客，避免重載循環。
+- P08 已補測 API §4.6 的子字串搜尋，百分號及底線按字面比對。P10 已補測公開頁帶失效 Access 時，API 仍匿名回應，SSR 的一次恢復失敗後維持訪客，避免重載循環。
 
 ## 會員密碼欄位
 

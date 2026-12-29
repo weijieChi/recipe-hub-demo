@@ -21,3 +21,4 @@
 | D15 | P07 會員 | bcrypt 比對與雜湊在交易外完成，寫入前以 FOR UPDATE 鎖定同一會員並重驗 Stamp，再於同一交易更新密碼、Stamp 及撤銷所有登入。刪帳以本人 UUID 和 Stamp 限定單次刪除。 |
 | D16 | P08 食譜 | strpos 搭配 lower 做字面子字串搜尋。分頁及總數用 RepeatableRead，避免超出末頁時遺失總數。交易內 FOR KEY SHARE 確認作者仍存在，修改與刪除均以 ID、作者和 user 來源作為原子條件。 |
 | D17 | P09 收藏 | 交易內以 FOR KEY SHARE 確認會員及食譜，唯一約束搭配 skipDuplicates 保留首次收藏時間。DELETE 限本人且允許零筆。API §4.6 明禁 sort，兩個收藏清單均回 400，其他未定義參數忽略。 |
+| D18 | P10 | SSR GET 僅讀取登入狀態，恢復流程由同源 Fetch 發起。history.state 只記錄已嘗試恢復，避免循環。瀏覽器共用刷新 Promise，不存原始憑證。缺圖及失效圖片共用本地 SVG。 |

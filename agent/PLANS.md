@@ -38,3 +38,6 @@ P03 可用隔離 fixture 驗證資料約束，P06–P10 的測試也應可獨立
 
 ### P09 驗收
 收藏與未收藏共用查詢，完整契約回歸納入 tests/integration/contracts.test.ts。驗收結果見 PROGRESS P09。
+
+### P10 驗收
+以小螢幕為基準，560px 雙欄、900px 三欄與完整導覽。頁面、Session 恢復及瀏覽器實測結果見 PROGRESS P10。
