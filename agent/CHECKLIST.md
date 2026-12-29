@@ -66,10 +66,10 @@ Co-authored-by: Codex <noreply@openai.com>
 
 ## P07 會員 3 支
 
-- [ ] 有效 Access、合法請求且 password_hash 為 NULL 時，修改密碼回 401 INVALID_CREDENTIALS，訊息同登入帳密錯誤。不寫入密碼、不更新 Stamp、不撤銷登入、不變更 Cookie。P10 確認此錯誤不觸發自動 refresh。
+- [x] 有效 Access、合法請求且 password_hash 為 NULL 時，修改密碼回 401 INVALID_CREDENTIALS，訊息同登入帳密錯誤。不寫入密碼、不更新 Stamp、不撤銷登入、不變更 Cookie。
 
-- [ ] getCurrentUser 僅回本人公開欄位。changePassword 驗證舊密碼，失敗無副作用，成功更新 Hash、Stamp、撤銷全部登入並清 Cookie。
-- [ ] deleteCurrentUser 後本人收藏與 Token 級聯刪除，他人收藏與原食譜保留。同 Email 重註冊取得新 UUID，不能接管舊食譜。改密碼、刪帳與刷新併發後舊憑證無效。
+- [x] getCurrentUser 僅回本人公開欄位。changePassword 驗證舊密碼，失敗無副作用，成功更新 Hash、Stamp、撤銷全部登入並清 Cookie。
+- [x] deleteCurrentUser 後本人收藏與 Token 級聯刪除，他人收藏與原食譜保留。同 Email 重註冊取得新 UUID，不能接管舊食譜。改密碼、刪帳與刷新併發後舊憑證無效。
 
 ## P08 食譜 5 支
 
@@ -83,6 +83,7 @@ Co-authored-by: Codex <noreply@openai.com>
 
 ## P10 頁面
 
+- [ ] D05：確認無密碼會員修改密碼回 401 INVALID_CREDENTIALS 時不觸發自動 refresh。
 - [ ] D10 驗證登入衝突提示與導向，Email 重複的 409 不觸發登出。
 
 - [ ] 全站採 Mobile First RWD。原生 CSS 以小螢幕為預設，隨可用寬度擴展版面。逐頁檢查手機、平板與桌面，含登入恢復及錯誤頁。確認長文、圖片、表單和導覽不溢出或遮擋，觸控與鍵盤皆可完成操作。

@@ -90,6 +90,10 @@
 - createDatabase 在連線啟動時指定 UTC，涵蓋連線池每條連線。API 沿用 toISOString()，SQL 期限由資料庫計算。升級 adapter 後重跑這三項，避免只做 Date 往返測試。
 - 上游追蹤 [寫入](https://github.com/prisma/orm/issues/28629)、[讀取](https://github.com/prisma/orm/issues/26786)。
 
+### T12｜P07 刪帳方法綁定 · 已解決
+
+- 將 Repository 方法直接指定給 Service 時，typecheck 通過，ESLint unbound-method 提示可能失去 this。改為箭頭函式明確呼叫 users.remove，未停用規則。lint、typecheck 與會員整合測試通過。
+
 ## 新增紀錄範本
 
 只保留已脫敏的錯誤摘要。不得貼上完整連線字串、Cookie、Token、密碼、雜湊或環境檔。沒有驗證的推測須明確標註。

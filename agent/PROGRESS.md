@@ -2,7 +2,7 @@
 
 P01–P03 的失敗嘗試、修正方式與驗證結果見 [除錯紀錄 T01–T07](TROUBLESHOOTING.md)。T02 為環境繞過，尚未確認根因。
 
-P06 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
+P07 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
 
 | 階段 | 狀態 | 依賴或注意事項 |
 |---|---|---|
@@ -12,7 +12,7 @@ P06 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 | P04 | 已完成 | 50 筆快照、首次初始化與重跑保護，見 D12 |
 | P05 | 已完成 | 共用路由、驗證、限流、OpenAPI 3.1 與 Swagger UI |
 | P06 | 已完成 | 六支認證 API、D10、Cookie 與撤銷驗證 |
-| P07 | 未開始 | P06，無密碼會員依 D05 拒絕修改，D06 不在本輪範圍 |
+| P07 | 已完成 | 本人查詢、改密碼、刪帳與撤銷競態，D05、D15 |
 | P08 | 未開始 | P06、P07 |
 | P09 | 未開始 | P08 |
 | P10 | 未開始 | P06–P09，所有前端頁面依 REQUIREMENTS §5 採 Mobile First RWD |
@@ -84,3 +84,9 @@ P06 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 
 - loadEnvironment 檢查可選 .env，程序變數優先，不改寫 process.env。parseDatabaseConfig 共用模式與 URL 檢查，HTTP 另驗證應用設定。SEED_FRESH_DATABASE 僅接受程序傳入。
 - 沙箱內測試庫驗證失敗，沙箱外 npm.cmd test 直接讀 .env，10 檔 54/54 通過。lint、typecheck、build、db:generate 通過。另在無 .env 與資料庫變數的 tests 目錄確認 generate 成功、validate 因缺 NODE_ENV 中止。未對開發庫執行 Seed。
+
+## P07 會員
+
+- A／B：依 D05、D15 實作 Users 三支 API，沿用 Access、同源、限流與清除 Cookie，Auth 共用密碼驗證、本人 DTO 和測試 fixture。OpenAPI 累計九支。未變更資料表及人類文件。
+- C：lint、typecheck、npm test（recipehub_test，11 檔 60/60）、build 通過。兩輪全套皆通過，第二輪將並行 Refresh 設為可延期並驗證舊 Stamp 無法建立登入。另驗證刪帳級聯、他人收藏、原作者 UUID 及同 Email 重註冊。
+- D：見 T12。P08 驗證新 UUID 無法編輯舊食譜，P10 確認無密碼會員的 INVALID_CREDENTIALS 不觸發自動刷新。本階段未實測瀏覽器。

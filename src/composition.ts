@@ -6,11 +6,20 @@ import { authRoutes } from './modules/auth/auth.api.routes.js';
 import { authService } from './modules/auth/auth.service.js';
 import { refreshRepository } from './modules/auth/refresh-token.repository.js';
 import { usersRepository } from './modules/users/users.repository.js';
+import { usersService } from './modules/users/users.service.js';
+import { registerUsers } from './modules/users/users.api.routes.js';
+import type { Api } from './shared/api/register-api-route.js';
 
-export function createAuth(db: ReturnType<typeof createDatabase>, config: ReturnType<typeof loadConfig>,
+export function createApiModules(db: ReturnType<typeof createDatabase>, config: ReturnType<typeof loadConfig>,
   logger: Parameters<typeof authRoutes>[1]) {
-  const service = authService(usersRepository(db), refreshRepository(db), config.JWT_SECRET, config.BCRYPT_ROUNDS);
-  return authRoutes(service, logger, config.APP_ORIGIN.startsWith('https://'));
+  const users = usersRepository(db);
+  const service = authService(users, refreshRepository(db), config.JWT_SECRET, config.BCRYPT_ROUNDS);
+  const routes = authRoutes(service, logger, config.APP_ORIGIN.startsWith('https://'));
+  const members = usersService(users, config.BCRYPT_ROUNDS);
+  return { auth: routes.auth, register(api: Api) {
+    routes.register(api);
+    registerUsers(api, members, routes.clear, logger);
+  } };
 }
 
 export function composeApp() {
@@ -19,6 +28,6 @@ export function composeApp() {
   const db = createDatabase(config.DATABASE_URL);
   const state = { ready: false };
   const app = createApp({ logger, origin: config.APP_ORIGIN, ready: () => state.ready,
-    ...createAuth(db, config, logger) });
+    ...createApiModules(db, config, logger) });
   return { app, config, logger, db, state };
 }

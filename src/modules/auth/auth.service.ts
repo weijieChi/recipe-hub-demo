@@ -1,14 +1,10 @@
 import { compare, hash } from 'bcryptjs';
-import type { User } from '../../generated/prisma/client.js';
+import { profile } from '../users/users.dto.js';
 import { ApiError } from '../../shared/api/error.dto.js';
 import type { usersRepository } from '../users/users.repository.js';
 import type { Login, Registration } from './auth.dto.js';
 import type { refreshRepository } from './refresh-token.repository.js';
 import { digest, issueAccess, newRefresh, verifyAccess } from './tokens.js';
-
-function profile({ id, name, email, role, createdAt }: User) {
-  return { id, name, email, role, createdAt: createdAt.toISOString() };
-}
 
 export function authService(users: ReturnType<typeof usersRepository>, tokens: ReturnType<typeof refreshRepository>,
   secret: string, rounds: number) {

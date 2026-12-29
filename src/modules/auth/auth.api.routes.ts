@@ -3,7 +3,8 @@ import { z } from '../../shared/api/zod.js';
 import { ApiError } from '../../shared/api/error.dto.js';
 import { registerApiRoute, type Api } from '../../shared/api/register-api-route.js';
 import type { AppLogger } from '../../shared/logging/logger.js';
-import { currentUser, loginBody, refreshResponse, registerBody, statusResponse } from './auth.dto.js';
+import { currentUser } from '../users/users.dto.js';
+import { loginBody, refreshResponse, registerBody, statusResponse } from './auth.dto.js';
 import type { AuthService } from './auth.service.js';
 import { accessSeconds, refreshSeconds } from './tokens.js';
 
@@ -22,7 +23,7 @@ export function accessContext(res: Response): Session | undefined {
   return locals.access;
 }
 
-function authenticated(res: Response) {
+export function authenticated(res: Response) {
   const context = accessContext(res);
   if (!context) throw new ApiError('AUTH_REQUIRED');
   return context;
@@ -31,7 +32,7 @@ function authenticated(res: Response) {
 function cookieHeader(description: string) {
   return { 'Set-Cookie': { description, schema: { type: 'string' as const } } };
 }
-const clearHeaders = cookieHeader('清除目前 Access 與 Refresh Cookie');
+export const clearHeaders = cookieHeader('清除目前 Access 與 Refresh Cookie');
 const conflict = { description: '已登入，撤銷目前登入並清除 Cookie', headers: clearHeaders };
 
 export function authRoutes(service: AuthService, logger: AppLogger, secure: boolean) {
@@ -149,5 +150,5 @@ export function authRoutes(service: AuthService, logger: AppLogger, secure: bool
         upstreamRefreshTokenValid: true, securityStampVerified: true };
     });
   }
-  return { auth: { access: access(false), 'optional-access': access(true), refresh }, register };
+  return { auth: { access: access(false), 'optional-access': access(true), refresh }, register, clear };
 }
