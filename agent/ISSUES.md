@@ -20,3 +20,4 @@
 已解決欄位落差。可靠依據為 `docs/DATABASE.md` §3，password_hash 可為 NULL。一般註冊及四個 Seed 會員仍須建立 Hash。
 
 P07 回應已確認，見 D05。待人類同步 API §5.2、§6.2、AUTHENTICATION §2、§4、§6 與 TESTING §2.2–2.3，明列 NULL 分支回 401 INVALID_CREDENTIALS。首次設定密碼留待未來，見 D06。
+- 使用者確認單機 Compose 例外，AUTHENTICATION §7 固定 APP_ORIGIN 適用於原生環境，展示使用直接請求的 Host。未來部署版本恢復固定來源。

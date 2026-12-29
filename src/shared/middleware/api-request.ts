@@ -5,7 +5,14 @@ import { ApiError } from '../api/error.dto.js';
 export function sameOrigin(expected: string): RequestHandler {
   return (req, _res, next) => {
     const origin = req.get('origin') ?? URL.parse(req.get('referer') ?? '')?.origin;
-    if (origin !== expected) throw new ApiError('CSRF_FAILED');
+    if (expected === 'request-host') {
+      // Direct Docker HTTP only. Never use forwarded headers for this decision.
+      const host = req.get('host')?.toLowerCase() ?? '';
+      const target = URL.parse(req.protocol + '://' + host);
+      const defaultPort = req.secure ? ':443' : ':80';
+      if (!target || (host !== target.host && host !== target.host + defaultPort)
+        || origin !== target.origin) throw new ApiError('CSRF_FAILED');
+    } else if (origin !== expected) throw new ApiError('CSRF_FAILED');
     next();
   };
 }

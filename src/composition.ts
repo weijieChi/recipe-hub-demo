@@ -40,7 +40,8 @@ export function composeApp() {
   const logger = createLogger(config.LOG_LEVEL);
   const db = createDatabase(config.DATABASE_URL);
   const state = { ready: false };
-  const app = createApp({ logger, origin: config.APP_ORIGIN, ready: () => state.ready,
+  const origin = config.ORIGIN_MODE === 'request-host' ? 'request-host' : config.APP_ORIGIN;
+  const app = createApp({ logger, origin, ready: () => state.ready,
     ...createApiModules(db, config, logger) });
   return { app, config, logger, db, state };
 }

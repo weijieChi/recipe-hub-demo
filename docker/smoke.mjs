@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { argv, env } from 'node:process';
+import { argv } from 'node:process';
 
 const [, , phase, key] = argv;
-const origin = env.APP_ORIGIN;
 const host = 'http://127.0.0.1:8080';
+const origin = host;
 let cookie = '';
 async function http(path, method = 'GET', body, expected = 200) {
   const response = await globalThis.fetch(host + path, { method,

@@ -22,7 +22,7 @@ const id = '550e8400-e29b-41d4-a716-446655440000';
 const path = '/api/items/' + id;
 const noContent = { 204: { description: 'Empty' } };
 
-function fixture() {
+function fixture(origin = 'http://localhost:8080') {
   return createApp({ logger, origin,
     auth: {
       access: () => { throw new ApiError('AUTH_REQUIRED'); },
@@ -45,6 +45,20 @@ function fixture() {
     },
   });
 }
+
+it('matches the actual demo host without allowing cross-origin writes or trusting forwarded headers', async () => {
+  const client = request(fixture('request-host'));
+  for (const host of ['localhost:8080', '127.0.0.1:8080', '192.168.1.20:18080', 'recipe.local', '[::1]:8080']) {
+    await client.post('/api/none').set('Host', host).set('Origin', 'http://' + host).expect(204);
+    await client.post('/api/none').set('Host', host).set('Referer', 'http://' + host + '/recipes').expect(204);
+  }
+  for (const source of ['null', 'http://other.test', 'http://recipe.local:8081', 'https://recipe.local']) {
+    await client.post('/api/none').set('Host', 'recipe.local').set('Origin', source)
+      .set('X-Forwarded-Host', 'other.test').set('Referer', 'http://recipe.local/').expect(403);
+  }
+  await client.post('/api/none').set('Host', 'recipe.local').expect(403);
+  await request(fixture()).post('/api/none').set('Host', 'recipe.local').set('Origin', 'http://recipe.local').expect(403);
+});
 
 it('validates body, params and known query fields and returns only whitelisted data', async () => {
   const client = request(fixture());

@@ -33,19 +33,7 @@ docker compose logs --tail=60 app
 
 Compose 在所有主機網路介面發布網頁埠。資料庫沒有發布主機埠。這是 HTTP 展示環境，使用公開的假帳號，請以防火牆限制在可信任的網路內。
 
-若 Docker 跑在 Linux VM，將專案根目錄 `.env` 的 `DEMO_HOST` 設成所有人用來連線的 VM IP 或主機名稱，不含協定、埠號或路徑。例如 VM 位址為 192.168.1.20 時，在 `.env` 加入以下一行。
-
-```dotenv
-DEMO_HOST=192.168.1.20
-```
-
-在 VM 的專案目錄套用設定。
-
-```sh
-docker compose up --build -d
-```
-
-所有用戶端都用同一個網址，例如 http://192.168.1.20:8080/ 。使用其他別名可能可以瀏覽，但登入、註冊及修改資料會因同源檢查回 403。未指定 DEMO_HOST 時，預設網址為 http://localhost:8080/ 。
+若 Docker 跑在 Linux VM，直接從其他電腦開啟 VM 的網址，例如 http://192.168.1.20:8080/ 。本機也可使用 localhost 或 127.0.0.1。無需設定主機 IP。Compose 展示版依請求的協定、主機與埠號檢查同源，適用於可信任網路中的直接 HTTP 連線。原生開發仍固定比對 APP_ORIGIN。
 
 ## 試用展示資料
 
@@ -84,14 +72,14 @@ docker compose up -d
 
 若 8080 已被占用，可在專案根目錄的 `.env` 加入 `DEMO_PORT=18080`，再執行 `docker compose up -d`。瀏覽器網址的埠號也要改成 18080。
 
-Compose 僅引用 DEMO_HOST、DEMO_PORT、LOG_LEVEL（預設 info）和 BCRYPT_ROUNDS（預設 10）。開發用的 DATABASE_URL、TEST_DATABASE_URL、JWT_SECRET 和 APP_ORIGIN 不會帶進展示容器。不要提交私人 .env。每行使用一組 KEY=value，避免重複鍵。Compose 由 CLI 解析主機 .env，可先執行 `docker compose config --quiet` 檢查。容器內另由 Zod 驗證生效值，不會讀取主機原檔。
+Compose 僅引用 DEMO_PORT、LOG_LEVEL（預設 info）和 BCRYPT_ROUNDS（預設 10）。開發用的 DATABASE_URL、TEST_DATABASE_URL、JWT_SECRET 和 APP_ORIGIN 不會帶進展示容器。不要提交私人 .env。每行使用一組 KEY=value，避免重複鍵。Compose 由 CLI 解析主機 .env，可先執行 `docker compose config --quiet` 檢查。容器內另由 Zod 驗證生效值，不會讀取主機原檔。
 
 | 現象 | 檢查方法 |
 | --- | --- |
 | app 未就緒或退出 | `docker compose ps -a`、`docker compose logs --tail=80 db app`，找第一個失敗的步驟 |
 | db 連線或驗證失敗 | 確認相同專案的兩個資料卷都在，沒有混用其他展示環境的金鑰 |
 | seed.failed | 查看 reason。未知標記或已有未標記資料會拒絕寫入，先確認資料來源，不要清空資料庫 |
-| 修改操作回 403 | 確認瀏覽器網址與啟動日誌的 homeUrl 相同 |
+| 修改操作回 403 | 直接使用網頁所在的網址操作，確認代理沒有改寫 Host 或協定 |
 | 重新啟動後看似沒有原資料 | 檢查目錄、專案名稱及 `docker volume ls`，切勿刪除舊卷 |
 
 ## 驗收與完整回歸

@@ -8,6 +8,7 @@ const database = z.url({ protocol: /^postgres(ql)?$/ }).refine(value => {
 });
 
 const settings = z.object({
+  ORIGIN_MODE: z.enum(['fixed', 'request-host']).default('fixed'),
   NODE_ENV: z.enum(['development', 'test', 'production']),
   PORT: z.string().regex(/^\d+$/).default('8080').transform(Number).pipe(z.int().min(1).max(65535)),
   APP_ORIGIN: z.url({ protocol: /^https?$/ }).refine(value => URL.parse(value)?.origin === value),

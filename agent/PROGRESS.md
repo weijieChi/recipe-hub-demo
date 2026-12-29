@@ -122,3 +122,4 @@ P11 單機展示已實作，Docker 實機驗收待 Linux VM 執行。階段範�
 
 ### P11 網路存取調整
 - 依 VM 紀錄，原版 app、db healthy，localhost 回 200，Docker 回歸 78/78。改為發布所有介面的 HTTP 埠，以 DEMO_HOST 保留精確同源比對。模擬三種主機設定檢查 YAML、同源及跨源請求通過。新版尚未在 VM 重建。
+- P11 後續取消 DEMO_HOST。Compose 設定 ORIGIN_MODE=request-host，原生預設 fixed。API 與設定測試 17/17，未在 VM 重建。
