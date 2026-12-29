@@ -51,8 +51,6 @@ export function loadEnvironment(env = process.env, file = '.env'): NodeJS.Proces
     }
     entries.set(key, value);
   }
-  // Fresh seed authorization must be supplied for the current command only.
-  entries.delete('SEED_FRESH_DATABASE');
   return { ...Object.fromEntries(entries), ...env };
 }
 

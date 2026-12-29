@@ -82,7 +82,7 @@ P10 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 
 ## P06.2 統一環境設定
 
-- loadEnvironment 檢查可選 .env，程序變數優先，不改寫 process.env。parseDatabaseConfig 共用模式與 URL 檢查，HTTP 另驗證應用設定。SEED_FRESH_DATABASE 僅接受程序傳入。
+- loadEnvironment 檢查可選 .env，程序變數優先，不改寫 process.env。parseDatabaseConfig 共用模式與 URL 檢查，HTTP 另驗證應用設定。首次初始化確認方式後續依 D12 簡化。
 - 沙箱內測試庫驗證失敗，沙箱外 npm.cmd test 直接讀 .env，10 檔 54/54 通過。lint、typecheck、build、db:generate 通過。另在無 .env 與資料庫變數的 tests 目錄確認 generate 成功、validate 因缺 NODE_ENV 中止。未對開發庫執行 Seed。
 
 ## P07 會員
@@ -110,3 +110,6 @@ P10 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 - C：lint、typecheck、build 成功，recipehub_test 完整測試兩次 16 檔 77/77。SSR 測試驗證錯誤、權限、跳脫、狀態頁無秘密及 GET 不延期。瀏覽器邏輯單元測試驗證 D05、D10、並行刷新、重試與登出順序。
 - 臨時 Edge 無頭測試以 320、768、1440px 檢查頁面無水平溢出，含模擬 500 模板及恢復頁。鍵盤開關選單、觸控註冊登入、建立與編輯長文、缺圖及壞圖、收藏失敗及成功、登入恢復、刪食譜、改密碼重登、刪帳通過。最終無腳本錯誤。測試資料已清理，未使用實機或其他瀏覽器。
 - D：見 T15。未初始化開發庫展示資料。臨時工具僅在忽略的 .cache 內。P11 尚未開始。
+
+### Seed 操作簡化
+- 移除首次 Seed 的額外環境變數，保留交易內外檢查，失敗與跳過均顯示安全原因。lint、typecheck、build、Seed 與設定相關測試 15/15 通過，未寫入開發庫。

@@ -6,7 +6,7 @@ import { checkSchema } from '../../src/shared/db/prisma.js';
 
 it('initializes once, rolls back failures and preserves subsequent edits', async () => {
   const db = await migrateTestDatabase();
-  const target: Target = { database: 'recipehub_test', fresh: true };
+  const target: Target = { database: 'recipehub_test' };
   const rollback = new Error('rollback test fixtures');
   try {
     await checkSchema(db);
@@ -24,7 +24,6 @@ it('initializes once, rolls back failures and preserves subsequent edits', async
     await expect(db.$transaction(async tx => {
       // Never clear existing data. All changes including the schema comment roll back.
       expect(await needsSeed(tx, target)).toBe(true);
-      await expect(needsSeed(tx, { ...target, fresh: false })).rejects.toThrow('not confirmed');
       await expect(needsSeed(tx, { ...target, database: 'recipehub' })).rejects.toThrow('Unexpected');
       await tx.$executeRaw`SAVEPOINT initial`;
       await tx.$executeRaw`COMMENT ON SCHEMA public IS 'unrecognized'`;

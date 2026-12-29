@@ -43,12 +43,10 @@ it('checks an optional local file before applying environment overrides', () => 
     writeFileSync(file, '# local\nPORT="9000"\n');
     expect(loadConfig(env, file).PORT).toBe(9000);
     expect(loadConfig({ ...env, PORT: '8000' }, file).PORT).toBe(8000);
-    writeFileSync(file, 'NODE_ENV=development\nSEED_FRESH_DATABASE=recipehub\nTEST_DATABASE_URL=invalid');
+    writeFileSync(file, 'NODE_ENV=development\nTEST_DATABASE_URL=invalid');
     const test = { NODE_ENV: 'test', TEST_DATABASE_URL: env.DATABASE_URL + '_test' };
     const merged = loadEnvironment(test, file);
-    expect(merged.SEED_FRESH_DATABASE).toBeUndefined();
     expect(parseDatabaseConfig(merged).DATABASE_URL).toBe(test.TEST_DATABASE_URL);
-    expect(loadEnvironment({ SEED_FRESH_DATABASE: 'recipehub' }, file).SEED_FRESH_DATABASE).toBe('recipehub');
     for (const line of ['bad line', 'PORT=1\nPORT=2', 'PORT="123']) {
       writeFileSync(file, line);
       expect(() => loadConfig(env, file)).toThrow('Invalid .env format');

@@ -4,16 +4,23 @@ import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { importRecipes } from '../../scripts/import-recipes.js';
 import { readSnapshot, snapshotSchema } from '../../prisma/snapshot.js';
-import { seedConfig, selectRecipes } from '../../prisma/seed.js';
+import { seedConfig, seedFailureReason, selectRecipes } from '../../prisma/seed.js';
+
+it('explains seed failures without printing raw database errors', () => {
+  expect(seedFailureReason(new Error('Nonempty database'))).toContain('已有資料');
+  expect(seedFailureReason(new Error('Unknown marker'))).toContain('未知');
+  expect(seedFailureReason(new Error('Database schema unavailable'))).toContain('db:migrate');
+  expect(seedFailureReason(new Error('private-marker'))).not.toContain('private-marker');
+});
 
 it('accepts the PostgreSQL target only in the matching environment', () => {
   const env = { NODE_ENV: 'development', DATABASE_URL: 'postgresql://localhost/recipehub' };
-  expect(seedConfig(env).target.fresh).toBe(false);
-  const test = { ...env, NODE_ENV: 'test', SEED_FRESH_DATABASE: 'recipehub_test' };
+  expect(seedConfig(env).target).toEqual({ database: 'recipehub' });
+  const test = { ...env, NODE_ENV: 'test' };
   expect(() => seedConfig(test)).toThrow();
   expect(() => seedConfig({ ...test, TEST_DATABASE_URL: env.DATABASE_URL })).toThrow('Unexpected target');
   expect(seedConfig({ ...test, TEST_DATABASE_URL: env.DATABASE_URL + '_test' }).target)
-    .toEqual({ database: 'recipehub_test', fresh: true });
+    .toEqual({ database: 'recipehub_test' });
 });
 
 const records = Array.from({ length: 50 }, (_, i) => ({
