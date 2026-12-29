@@ -17,6 +17,7 @@ import { registerFavorites } from './modules/favorites/favorites.api.routes.js';
 import { favoritesService } from './modules/favorites/favorites.service.js';
 import { favoritesRepository } from './modules/favorites/favorites.repository.js';
 
+/** 將資料存取與業務服務組合起來，讓網頁和 JSON API 使用相同的驗證與授權規則。 */
 export function createApiModules(db: ReturnType<typeof createDatabase>, config: ReturnType<typeof loadConfig>,
   logger: Parameters<typeof authRoutes>[1]) {
   const users = usersRepository(db);
@@ -35,6 +36,7 @@ export function createApiModules(db: ReturnType<typeof createDatabase>, config: 
   } };
 }
 
+/** 在啟動時建立共用的資料庫連線池與日誌器，交由伺服器管理生命週期。 */
 export function composeApp() {
   const config = loadConfig();
   const logger = createLogger(config.LOG_LEVEL);

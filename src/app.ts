@@ -18,6 +18,7 @@ interface Dependencies {
   ready?: () => boolean;
 }
 
+/** 組裝 Express 中介層與路由，讓測試可以直接傳入應用程式而不必啟動固定連接埠。 */
 export function createApp({ logger, register, origin, auth, ready, pages }: Dependencies) {
   const app = express();
   const render = engine();
@@ -32,6 +33,7 @@ export function createApp({ logger, register, origin, auth, ready, pages }: Depe
     res.set('X-Frame-Options', 'DENY');
     next();
   });
+  // 只記錄路徑與請求識別碼，避免將查詢參數中的敏感資料寫入日誌。
   app.use(morgan<Request, Response>((tokens, req, res) => {
     logger.info('http.request', {
       requestId: res.getHeader('X-Request-Id'),
@@ -55,10 +57,12 @@ export function createApp({ logger, register, origin, auth, ready, pages }: Depe
     res.set('Cache-Control', 'no-store');
     next();
   });
+  // 先比對固定路徑，避免將 unfavorited 等保留字當成食譜 UUID。
   app.use(api.fixed, api.dynamic);
   app.use('/assets', express.static('public'));
   if (pages) app.use(pages);
 
+  // 依路徑選擇 JSON 錯誤或 HTML 錯誤頁，兩者皆提供可對照日誌的請求編號。
   function respond(req: Request, res: Response, error: ApiError) {
     const requestId = res.getHeader('X-Request-Id');
     const { code, message, status } = error;

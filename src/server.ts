@@ -5,6 +5,7 @@ import { composeApp } from './composition.js';
 import { checkSchema } from './shared/db/prisma.js';
 import type { AppLogger } from './shared/logging/logger.js';
 
+/** 以隨機退避間隔重試資料庫檢查，同時限制嘗試次數與總等待時間，並接受中止訊號。 */
 export async function waitForDatabase(check: () => Promise<void>, logger: AppLogger, signal: AbortSignal) {
   const deadline = Date.now() + 45_000;
   for (let attempt = 1; attempt <= 10; attempt++) {
@@ -25,12 +26,14 @@ export async function waitForDatabase(check: () => Promise<void>, logger: AppLog
   throw new Error('Database not ready');
 }
 
+/** 資料庫結構確認完成才開始監聽，避免尚未就緒的服務收到業務請求。 */
 export async function startServer(
   { app, logger, config, db, state }: ReturnType<typeof composeApp>,
   signals: Pick<EventEmitter, 'on' | 'off'> = process,
 ) {
   const server = createServer(app);
   const controller = new AbortController();
+  // 先停止接受新連線，等現有請求結束，再斷開資料庫並等待日誌寫完。
   async function shutdown() {
     if (controller.signal.aborted) return;
     controller.abort();

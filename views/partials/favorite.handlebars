@@ -1,1 +1,2 @@
+{{! 卡片使用當前食譜的收藏狀態，登入身分則由頁面最外層取得。 }}
 {{#if @root.signedIn}}<button data-action="favorite" data-id="{{id}}" aria-pressed="{{isFavorited}}" class="light">{{#if isFavorited}}♥ 已收藏{{else}}♡ 收藏{{/if}}</button>{{else}}<a class="muted" href="/auth/login">♡ 登入後收藏</a>{{/if}}

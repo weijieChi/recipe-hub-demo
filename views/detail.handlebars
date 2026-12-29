@@ -1,2 +1,3 @@
+{{! 顯示多行食材及步驟，只有具備編輯權限的使用者會看到管理操作。 }}
 <a href="/">← 探索食譜</a><section class="detail">{{> photo}}<div><h1>{{name}}</h1><div class="row"><small>{{creatorName}}</small>{{> favorite}}</div>{{#if canEdit}}{{> manage}}{{/if}}</div></section>
 <div class="columns"><section><h2>食材</h2><p class="lines">{{ingredients}}</p></section><section><h2>料理步驟</h2><p class="lines">{{instructions}}</p></section></div>

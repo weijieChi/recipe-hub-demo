@@ -1,3 +1,4 @@
+{{! 透過食譜識別碼區分新增與修改，文字區保留原有換行。 }}
 <form method="post" data-form="recipe" data-id="{{id}}">
 <label>食譜名稱<input name="name" value="{{name}}" maxlength="160" required></label>
 <label>食材<textarea name="ingredients" rows="6" maxlength="10000" placeholder="每行一項食材與份量" required>{{ingredients}}</textarea></label>

@@ -11,6 +11,7 @@ export const recipeSchema = z.strictObject({
   instructions: text,
   imageUrl: z.url({ protocol: /^https$/ }).max(2048).regex(/^https:\/\//i).nullable(),
 });
+/** 檢查離線快照恰有 50 筆，來源編號必須嚴格遞增，避免重複匯入。 */
 export const snapshotSchema = z.array(recipeSchema).length(50).refine(rows =>
   rows.every((row, i) => row.id > (rows[i - 1]?.id ?? 0)));
 export type Recipe = z.infer<typeof recipeSchema>;

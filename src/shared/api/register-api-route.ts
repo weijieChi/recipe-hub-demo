@@ -16,6 +16,7 @@ const security: Record<Auth, Record<string, string[]>[]> = {
 
 export type AuthHandlers = Partial<Record<Exclude<keyof typeof security, 'none'>, RequestHandler>>;
 
+/** 分開保存固定與參數路由，並追蹤已使用的路徑及操作名稱。 */
 export function createApi(origin: string, auth: AuthHandlers = {}) {
   return {
     ...createRegistry(), fixed: Router(), dynamic: Router(), origin, auth,
@@ -36,6 +37,7 @@ interface Contract<P, Q, B> {
   responses: Record<number, { description: string; schema?: z.ZodType; headers?: ResponseConfig['headers'] }>;
 }
 
+// 將外部輸入轉成經過 Schema 驗證的資料，驗證失敗一律使用共用錯誤格式。
 function parse<T extends z.ZodType>(schema: T | undefined, value: unknown): z.output<T> | undefined {
   if (!schema) return undefined;
   const result = z.safeParse(schema, value);
@@ -43,6 +45,7 @@ function parse<T extends z.ZodType>(schema: T | undefined, value: unknown): z.ou
   return result.data;
 }
 
+/** 以同一份契約註冊 Express 路由與 OpenAPI，讓認證、輸入與回應規則保持一致。 */
 export function registerApiRoute<P extends z.ZodObject, Q extends z.ZodObject, B extends z.ZodObject>(
   api: Api, route: Contract<P, Q, B>,
   handler: (context: {
@@ -71,6 +74,7 @@ export function registerApiRoute<P extends z.ZodObject, Q extends z.ZodObject, B
     throw new Error('Expected one success response with a matching body policy');
   }
 
+  // 依操作需求組裝檢查流程，並同步收集可能出現的 HTTP 錯誤狀態。
   const steps: RequestHandler[] = [];
   const errors = new Set([500]);
   if (method !== 'get') {
@@ -95,6 +99,7 @@ export function registerApiRoute<P extends z.ZodObject, Q extends z.ZodObject, B
     if (route.auth !== 'optional-access') errors.add(401);
   }
 
+  // 共用錯誤使用一致的回應結構，個別端點可補上描述及標頭。
   const docs: Record<string, ResponseConfig> = {};
   for (const code of errors) docs[code] = {
     description: STATUS_CODES[code] ?? 'Error',
@@ -115,6 +120,7 @@ export function registerApiRoute<P extends z.ZodObject, Q extends z.ZodObject, B
   api.paths.add(key);
   api.operations.add(operationId);
   const router = names.length ? api.dynamic : api.fixed;
+  // 將解析結果交給處理函式，送出前再驗證輸出，避免回傳未宣告的欄位。
   router[method](path, ...steps, async (req, res) => {
     const data = await handler({
       params: parse<P>(params, req.params),

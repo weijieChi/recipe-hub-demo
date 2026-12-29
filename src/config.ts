@@ -17,6 +17,7 @@ const settings = z.object({
   LOG_LEVEL: z.enum(['error', 'warn', 'info', 'http', 'verbose', 'debug', 'silly']).default('info'),
 });
 
+/** 依執行模式選擇資料庫，測試模式只接受指定的獨立測試庫。 */
 export function parseDatabaseConfig(env: NodeJS.ProcessEnv) {
   const mode = settings.shape.NODE_ENV.safeParse(env.NODE_ENV);
   if (!mode.success) throw new Error('Invalid configuration: NODE_ENV');
@@ -31,6 +32,7 @@ export function parseDatabaseConfig(env: NodeJS.ProcessEnv) {
   return { NODE_ENV: mode.data, DATABASE_URL: db.data };
 }
 
+/** 驗證應用程式設定並套用預設值，發生錯誤時只列出欄位名稱。 */
 export function parseConfig(env: NodeJS.ProcessEnv) {
   const result = settings.safeParse(env);
   if (!result.success) {
@@ -40,6 +42,7 @@ export function parseConfig(env: NodeJS.ProcessEnv) {
   return { ...result.data, ...parseDatabaseConfig(env) };
 }
 
+/** 逐行驗證可選的 .env，拒絕重複鍵，最後讓程序環境變數覆蓋檔案值。 */
 export function loadEnvironment(env = process.env, file = '.env'): NodeJS.ProcessEnv {
   if (!existsSync(file)) return { ...env };
   const entries = new Map<string, string>();
@@ -55,6 +58,7 @@ export function loadEnvironment(env = process.env, file = '.env'): NodeJS.Proces
   return { ...Object.fromEntries(entries), ...env };
 }
 
+/** 合併各來源後再驗證，確保啟動時使用的是通過檢查的最終設定。 */
 export function loadConfig(env = process.env, file = '.env') {
   return parseConfig(loadEnvironment(env, file));
 }

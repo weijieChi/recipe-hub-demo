@@ -8,6 +8,7 @@ function report(message) {
 }
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('#nav');
+// 讓選單的可見狀態與輔助技術讀取的展開狀態一致。
 function expand(open) {
   menu.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('open', open);
@@ -19,6 +20,7 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
+// 同時處理快取與稍後發生的載入失敗，先解除事件再顯示本機替代圖。
 for (const image of document.querySelectorAll('.photo img')) {
   image.onerror = () => {
     image.onerror = null;
@@ -30,6 +32,7 @@ for (const image of document.querySelectorAll('.photo img')) {
 
 let refreshing;
 let ending = false;
+// 並行請求共用一次刷新，完成後才允許建立下一次刷新請求。
 function refresh(finalRequest = false) {
   if (ending && !finalRequest) return Promise.resolve(false);
   refreshing ??= fetch('/api/auth/refresh', { method: 'POST', credentials: 'same-origin' })
@@ -37,6 +40,7 @@ function refresh(finalRequest = false) {
   return refreshing;
 }
 
+// 利用瀏覽紀錄標記本頁已嘗試恢復登入，避免 Cookie 無法寫入時反覆重載。
 const restore = document.body.dataset.restore;
 if (restore && !history.state?.restored) {
   history.replaceState({ restored: true }, '');
@@ -47,6 +51,7 @@ if (restore && !history.state?.restored) {
 } else if (restore === 'private') location.replace(login);
 else if (!restore && history.state?.restored) history.replaceState(null, '');
 
+// 只針對可恢復的登入錯誤刷新一次，避免重送已執行過的操作或將密碼錯誤當成過期。
 async function api(path, method, body, retry = true, finalRequest = false) {
   const response = await fetch('/api' + path, {
     method, credentials: 'same-origin',
@@ -67,6 +72,7 @@ async function api(path, method, body, retry = true, finalRequest = false) {
   throw Object.assign(new Error(data.message || '操作失敗，請稍後再試'), { code: data.code });
 }
 
+// 操作期間停用觸發按鈕，並將失敗訊息顯示在頁面的提示區。
 async function run(button, task) {
   if (button.disabled || ending) return;
   button.disabled = true;
@@ -76,6 +82,7 @@ async function run(button, task) {
     report(error instanceof TypeError ? '連線失敗，請稍後再試' : error.message);
   } finally { button.disabled = false; }
 }
+// 登出或變更憑證前先等既有刷新結束，避免較晚抵達的刷新回應覆蓋清除 Cookie 的結果。
 async function finish(path, method, data) {
   ending = true;
   if (refreshing) await refreshing;
@@ -88,6 +95,7 @@ async function finish(path, method, data) {
   }
   location.replace(login);
 }
+// 由表單用途決定請求路徑及方法，空白圖片網址轉成 API 接受的 null。
 for (const form of document.querySelectorAll('[data-form]')) {
   form.onsubmit = event => {
     event.preventDefault();
@@ -110,6 +118,7 @@ for (const form of document.querySelectorAll('[data-form]')) {
     });
   };
 }
+// 收藏成功後才更新當前按鈕，永久刪除食譜或帳號則先請使用者確認。
 for (const button of document.querySelectorAll('[data-action]')) {
   button.onclick = () => run(button, async () => {
     const { action, id } = button.dataset;

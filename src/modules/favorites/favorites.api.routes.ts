@@ -5,6 +5,7 @@ import { recipePage, recipeParams } from '../recipes/recipes.dto.js';
 import { favoriteQuery, favoriteState } from './favorites.dto.js';
 import type { favoritesService } from './favorites.service.js';
 
+/** 註冊已收藏、未收藏兩種清單與收藏狀態的新增及移除操作。 */
 export function registerFavorites(api: Api, service: ReturnType<typeof favoritesService>) {
   for (const favorited of [true, false]) {
     registerApiRoute(api, {

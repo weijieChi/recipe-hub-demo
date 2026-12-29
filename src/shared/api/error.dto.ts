@@ -6,6 +6,7 @@ export const errorResponse = z.strictObject({
   requestId: z.string(),
 });
 
+// 集中定義 HTTP 狀態與可公開的錯誤訊息，避免直接回傳底層例外。
 const errors = {
   VALIDATION_ERROR: [400, '輸入資料驗證失敗'],
   INVALID_CURRENT_PASSWORD: [400, '舊密碼驗證錯誤'],

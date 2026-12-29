@@ -1,116 +1,241 @@
 # RecipeHub
 
-以食譜為主題的 Node.js 24 全端展示。Express 5 與 Handlebars 提供 Mobile First 頁面，18 支 JSON API 共用同一組服務。PostgreSQL 16 保存會員、登入憑證、食譜及收藏。
+RecipeHub 是一個食譜管理系統。訪客可以搜尋食譜、瀏覽隨機推薦；會員可以收藏食譜、管理自己的作品，並查看或撤銷登入狀態。
 
-## 單機快速開始
+前端採用 Mobile First 響應式設計。Express 5 與 Handlebars 負責伺服器端渲染，網頁與 18 支 REST API 共用業務邏輯。後端使用 Node.js 24、TypeScript、Prisma 與 PostgreSQL 16。
 
-只需 Git、Docker Engine 與 Docker Compose v2（建議 2.24 以上）。在 Linux 主機執行下列指令，將範例網址換成自己的 Git repository。若已經 clone，直接在專案根目錄執行最後一行。
+## 系統需求與啟動方式
+
+選擇其中一種方式即可。兩種方式預設都使用 8080 埠，請勿同時啟動。
+
+| 啟動方式 | 主機需要安裝 | 適用情境 |
+| --- | --- | --- |
+| [本機直接啟動](#本機直接啟動) | Node.js 24、npm、可連線的 PostgreSQL 16 | 閱讀程式、修改功能、除錯 |
+| [Docker 快速開始](#docker-快速開始) | Docker Engine 與 Compose v2，或 Docker Desktop | 直接試用網站，自動建立資料庫與展示資料 |
+
+使用 `git clone` 取得專案需安裝 Git。若已下載並解壓縮專案，可以略過 Git。首次安裝依賴或建置映像需要網路。
+
+## 取得專案
+
+將 `YOUR_REPOSITORY_URL` 換成此儲存庫的 Clone URL。後續指令都在含有 `package.json` 和 `compose.yaml` 的專案根目錄執行。
 
 ```sh
-git clone "YOUR_REPOSITORY_URL" recipe-hub
+git clone YOUR_REPOSITORY_URL recipe-hub
 cd recipe-hub
-docker compose up --build -d
 ```
 
-初次建置需要網路下載映像、npm 套件和 Prisma 引擎。**不需要建立 .env、安裝主機版 Node.js 或 PostgreSQL，也不需要手動執行 Migration 和 Seed。** 背景啟動後可用以下指令查看進度。
+## 本機直接啟動
 
-```sh
-docker compose ps
-docker compose logs --tail=60 app
-```
+以下流程不需要 Docker。第一次使用請依序完成 1–5 步。**完成初始設定後，日常啟動只需確認 PostgreSQL 正在運行，再執行 `npm run dev`。**
 
-等到 app 和 db 都是 healthy，或看到 `server.listening` 後開啟下列網址。
+### 1. 安裝並檢查必要軟體
 
-| 入口 | 預設網址 |
-| --- | --- |
-| 食譜首頁 | [localhost:8080](http://localhost:8080/) |
-| 登入 | [會員登入](http://localhost:8080/auth/login) |
-| API 測試 | [Swagger UI](http://localhost:8080/docs/) |
-| API 定義 | [OpenAPI 3.1](http://localhost:8080/openapi.json) |
-| 健康檢查 | [healthz](http://localhost:8080/healthz) |
+| 軟體 | 版本及用途 | 檢查指令 |
+| --- | --- | --- |
+| [Node.js](https://nodejs.org/en/download) | 24.x，建議使用 24 系列最新修補版 | `node --version` |
+| npm | 使用 Node.js 隨附版本，依鎖定檔安裝套件 | `npm --version` |
+| [PostgreSQL](https://www.postgresql.org/download/) | 本專案使用 16，預設埠號 5432。可使用本機或既有伺服器 | `psql --version` |
+| [Git](https://git-scm.com/downloads) | 僅在 clone 或更新程式碼時需要 | `git --version` |
 
-### 從其他電腦連線
+下方資料庫指令使用 PostgreSQL 命令列工具 `psql`。Windows 若找不到指令，可從開始功能表開啟 **SQL Shell (psql)**。使用遠端 PostgreSQL 時，應用程式主機不用另外安裝資料庫伺服器。
 
-Compose 在所有主機網路介面發布網頁埠。資料庫沒有發布主機埠。這是 HTTP 展示環境，使用公開的假帳號，請以防火牆限制在可信任的網路內。
-
-若 Docker 跑在 Linux VM，直接從其他電腦開啟 VM 的網址，例如 http://192.168.1.20:8080/ 。本機也可使用 localhost 或 127.0.0.1。無需設定主機 IP。Compose 展示版依請求的協定、主機與埠號檢查同源，適用於可信任網路中的直接 HTTP 連線。原生開發仍固定比對 APP_ORIGIN。
-
-## 試用展示資料
-
-四個展示帳號的初始密碼均為 `12345`，只用於本機假資料。
-
-| Email | 角色 |
-| --- | --- |
-| admin@example.test | ADMIN |
-| alice@example.test | USER |
-| bob@example.test | USER |
-| charlie@example.test | USER |
-
-1. 首頁隨機推薦 12 道食譜，切換最新食譜或搜尋名稱。
-2. 以 alice 登入，收藏一道食譜，到「我的收藏」切換已收藏和未收藏。
-3. 建立食譜，從「個人帳號」進入「我建立的食譜」修改。其他會員及 ADMIN 均不能修改別人的食譜。
-4. 查看 Token 狀態。登入憑證由 HttpOnly Cookie 傳送，Swagger 與網頁共用登入狀態。修改密碼會登出所有裝置。
-
-初次初始化從本地快照載入 50 道系統食譜及每位會員 5 道食譜，共 70 道。首次登入前有 4 位會員、0 筆收藏及 0 筆 Refresh Token。啟動和查詢不依賴 DummyJSON API。外部圖片無法載入時使用本地插圖。
-
-## 停止、重啟與持久化
-
-```sh
-docker compose restart
-docker compose down
-docker compose up -d
-```
-
-上述三行分別是重啟、停止並移除容器、重新啟動。程式碼更新後使用 `docker compose up --build -d`。維持同一目錄及 Compose 專案名稱，才能沿用同一組 named volumes。
-
-- `pgdata` 保存資料與 public schema 的 Seed 完成標記。重啟後看到 `seed.skipped` 是正常行為，已刪除的料理、會員或修改過的密碼不會復原。
-- `credentials` 保存首次產生的隨機應用程式資料庫密碼和獨立 JWT 金鑰。app 唯讀掛載。備份或還原時請與 pgdata 一起處理，勿分享內容。
-- **不要執行 `docker compose down -v`**，這會刪除資料及金鑰。日誌另存容器內的 /app/logs，移除容器不保留日誌。
-- PostgreSQL 健康檢查通過後，app 驗證設定、有限次重試連線，依序執行 Prisma migrate deploy、db seed，最後以非 root 使用者執行編譯好的 Node.js Server。初始化錯誤會中止，無自動重設。
-
-## 設定與排錯
-
-若 8080 已被占用，可在專案根目錄的 `.env` 加入 `DEMO_PORT=18080`，再執行 `docker compose up -d`。瀏覽器網址的埠號也要改成 18080。
-
-Compose 僅引用 DEMO_PORT、LOG_LEVEL（預設 info）和 BCRYPT_ROUNDS（預設 10）。開發用的 DATABASE_URL、TEST_DATABASE_URL、JWT_SECRET 和 APP_ORIGIN 不會帶進展示容器。不要提交私人 .env。每行使用一組 KEY=value，避免重複鍵。Compose 由 CLI 解析主機 .env，可先執行 `docker compose config --quiet` 檢查。容器內另由 Zod 驗證生效值，不會讀取主機原檔。
-
-| 現象 | 檢查方法 |
-| --- | --- |
-| app 未就緒或退出 | `docker compose ps -a`、`docker compose logs --tail=80 db app`，找第一個失敗的步驟 |
-| db 連線或驗證失敗 | 確認相同專案的兩個資料卷都在，沒有混用其他展示環境的金鑰 |
-| seed.failed | 查看 reason。未知標記或已有未標記資料會拒絕寫入，先確認資料來源，不要清空資料庫 |
-| 修改操作回 403 | 直接使用網頁所在的網址操作，確認代理沒有改寫 Host 或協定 |
-| 重新啟動後看似沒有原資料 | 檢查目錄、專案名稱及 `docker volume ls`，切勿刪除舊卷 |
-
-## 驗收與完整回歸
-
-**持久化驗收（Linux）** 在專案根目錄執行。腳本建立全新 Compose 專案，預設使用主機 18080 埠，可用 CHECK_PORT 更改。每次執行會建立並保留一組專用資料卷，終端會列出專案名稱。
-
-```sh
-sh docker/smoke.sh
-```
-
-驗收包括首次筆數和標記、首頁、Swagger、18 支 API 定義、註冊登入、新增修改收藏及刪除，接著分別在 restart 和 down 再 up 後核對資料及 Seed 跳過紀錄。腳本使用容器內的 Node.js，不需主機安裝 npm。
-
-**完整 Vitest 回歸** 使用獨立 Compose 專案和暫存 PostgreSQL 16。test-db 的 PGDATA 掛載 tmpfs，資料庫停止後即消失，不共用展示資料或憑證。第一行以 tests 容器的退出碼表示結果，第二行用於收尾。
-
-```sh
-docker compose -f compose.test.yaml up --build --abort-on-container-exit --exit-code-from tests
-docker compose -f compose.test.yaml down
-```
-
-## 選用的原生開發流程
-
-需要 Node.js 24、npm 及自行準備的 PostgreSQL。依 [.env.example](.env.example) 建立 .env，填入開發庫 recipehub、專用測試庫 recipehub_test 的 PostgreSQL URL 和至少 32 隨機 bytes 的 JWT_SECRET。系統環境變數優先。原生啟動會檢查 .env 格式和重複鍵。請勿將展示容器的憑證複製到開發設定。
+### 2. 安裝專案套件
 
 ```sh
 npm ci
+npm run check:runtime
+```
+
+`npm ci` 依 [package-lock.json](package-lock.json) 安裝 [package.json](package.json) 列出的執行與開發套件，並自動產生 Prisma Client。Express、Handlebars、Prisma、TypeScript、tsx 和 Vitest 都不需要全域安裝。請保留開發依賴，建置與測試會用到。
+
+### 3. 建立資料庫與專用帳號
+
+先啟動 PostgreSQL 服務。若已有符合下列條件的資料庫與帳號，可跳到第 4 步。
+
+使用有建立角色和資料庫權限的管理帳號連線。以下以本機的 `postgres` 為例。
+
+```sh
+psql -h localhost -p 5432 -U postgres -d postgres
+```
+
+進入 **psql** 後逐行執行。執行 `\password` 時，依提示輸入兩次自行設定的密碼。建議使用密碼管理器產生隨機英數密碼，方便填入連線網址。
+
+```sql
+CREATE ROLE recipehub_app LOGIN;
+\password recipehub_app
+CREATE DATABASE recipehub OWNER recipehub_app;
+```
+
+只想啟動網站時，建立 `recipehub` 即可。若要執行 `npm test`，請另外建立專用測試庫。
+
+```sql
+CREATE DATABASE recipehub_test OWNER recipehub_app;
+```
+
+輸入 `\q` 離開 psql，回到專案終端機。使用既有資料庫時，請確認應用程式帳號有權建立資料表、執行 Migration，並能寫入 `public` schema 的初始化標記。
+
+### 4. 設定環境變數
+
+將 [.env.example](.env.example) 複製成專案根目錄的 `.env`。若已有 `.env`，請直接編輯，避免覆蓋原設定。
+
+**Windows PowerShell**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux / macOS**
+
+```sh
+cp .env.example .env
+```
+
+使用 Node.js 產生獨立的 JWT 簽章金鑰，將輸出的 64 個十六進位字元填入 `JWT_SECRET`。
+
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+編輯 `.env` 內對應的欄位，將 `YOUR_DB_PASSWORD` 換成第 3 步設定的密碼，並替換金鑰佔位文字。若資料庫在其他主機，請修改連線網址中的主機與埠號。
+
+```dotenv
+NODE_ENV=development
+PORT=8080
+APP_ORIGIN=http://localhost:8080
+DATABASE_URL=postgresql://recipehub_app:YOUR_DB_PASSWORD@localhost:5432/recipehub
+TEST_DATABASE_URL=postgresql://recipehub_app:YOUR_DB_PASSWORD@localhost:5432/recipehub_test
+JWT_SECRET=YOUR_GENERATED_SECRET
+BCRYPT_ROUNDS=10
+LOG_LEVEL=info
+```
+
+- 密碼若含有 `@`、`#`、`/` 等 URL 保留字元，請在連線網址中使用百分比編碼。
+- 不跑測試時，`TEST_DATABASE_URL` 可留空。測試只接受獨立的 `recipehub_test`，不可指向開發庫。
+- 原生開發會精確比對 `APP_ORIGIN`。若改用 18080 埠，請同時設定 `PORT=18080` 和 `APP_ORIGIN=http://localhost:18080`。網址結尾不要加斜線。
+- 每個鍵只設定一次，系統環境變數優先於檔案設定。請勿提交或分享 `.env`。
+
+### 5. 初始化並啟動
+
+依序執行以下指令。第二行會匯入展示帳號與食譜，僅在首次初始化空白開發庫時需要。若要自行註冊並從空資料開始，可略過第二行。
+
+```sh
 npm run db:migrate
 npm run db:seed
 npm run dev
 ```
 
-db:seed 僅供新建的空白開發庫初始化。開發伺服器不會自動執行 Seed。以下命令在專案根目錄執行，整合測試只接受專用測試庫。
+看到 `server.listening` 後，開啟 [首頁](http://localhost:8080/) 或 [Swagger UI](http://localhost:8080/docs/)。已匯入展示資料的使用者可直接跳到[登入並試用](#登入並試用)。未匯入資料時，請先[註冊帳號](http://localhost:8080/auth/register)。
+
+開發模式會監看程式變更。按 **Ctrl+C** 停止伺服器。若想執行編譯後的版本，先停止開發伺服器，再執行以下指令。
+
+```sh
+npm run build
+npm start
+```
+
+## Docker 快速開始
+
+建議使用 Docker Compose v2.24 以上。無需建立 `.env`、安裝主機版 Node.js 或手動初始化 PostgreSQL。
+
+### 1. 啟動服務
+
+```sh
+docker compose up --build -d --wait
+```
+
+Compose 會啟動獨立的 PostgreSQL，建立資料表並在首次啟動時匯入展示資料。`--wait` 會等到服務就緒才結束。需要查看狀態時，執行 `docker compose ps`，確認 `app` 和 `db` 都顯示 `healthy`。
+
+### 2. 開啟網站
+
+| 使用情境 | 首頁網址 |
+| --- | --- |
+| Docker 和瀏覽器在同一台電腦 | [http://localhost:8080/](http://localhost:8080/) |
+| Docker 跑在 Linux VM 或另一台電腦 | `http://主機IP:8080/`，例如 `http://192.168.1.20:8080/` |
+
+從其他電腦連線時，請將範例 IP 換成 **Docker 主機的 IP**。若不確定 Linux VM 的 IP，可在 VM 執行 `hostname -I`，選擇瀏覽器所在網路可連到的位址。以下連結以本機為例，從 VM 試用時請沿用同一個主機位址。
+
+> 展示版透過 HTTP 在所有網路介面開放網頁埠，請只在可信任的網路內使用假資料。PostgreSQL 沒有對主機發布連接埠。
+
+## 登入並試用
+
+開啟 [會員登入](http://localhost:8080/auth/login)，輸入以下展示帳號。
+
+| Email | 初始密碼 |
+| --- | --- |
+| `alice@example.test` | `12345` |
+
+首次啟動提供 70 道食譜，包含 50 道系統食譜和 4 位會員各自建立的 5 道食譜。另可使用 `bob@example.test`、`charlie@example.test` 或 `admin@example.test`，初始密碼相同。
+
+| 想體驗的功能 | 操作方式 |
+| --- | --- |
+| 搜尋與推薦 | 首頁預設隨機推薦 12 道食譜。點「再隨機推薦」換一批，或點「最新食譜」按時間分頁瀏覽。 |
+| 收藏 | 在食譜卡片點「收藏」，進入「我的收藏」，切換「已收藏」與「尚未收藏」查看結果。 |
+| 建立與修改 | 點「建立食譜」，填入名稱、食材與步驟。儲存後從「個人帳號」→「我建立的食譜」進入編輯。 |
+| 驗證所有權 | 登出後改用另一個帳號開啟剛才的食譜。只有原作者能修改或刪除，ADMIN 也沒有例外。 |
+| 登入狀態 | 在「Token 狀態」查看憑證有效期限。從「個人帳號」可以登出所有裝置。 |
+
+手機版請先點右上角「選單」。修改密碼或刪除帳號會保留變更，建議另行註冊測試帳號來試用這些操作。
+
+## 停止 Docker 展示環境
+
+試用結束後，在專案根目錄執行下列指令，移除容器並保留資料。
+
+```sh
+docker compose down
+```
+
+下次在同一目錄執行 `docker compose up -d --wait` 即可繼續使用。**請勿加上 `-v`**，否則會一併刪除資料庫與金鑰。
+
+## API 與 Docker 服務管理
+
+在同一瀏覽器以相同主機網址登入後，開啟 [Swagger UI](http://localhost:8080/docs/)，展開 `GET /api/users/me`，點 **Try it out → Execute**。成功時會收到 HTTP 200 和目前會員的資料。瀏覽器會自動帶入 HttpOnly Cookie，無需複製 Token。
+
+- [OpenAPI 3.1 定義](http://localhost:8080/openapi.json)
+- [健康檢查](http://localhost:8080/healthz)
+
+| 目的 | 在專案根目錄執行 |
+| --- | --- |
+| 查看容器狀態，包含已退出的容器 | `docker compose ps -a` |
+| 查看最近 80 筆日誌 | `docker compose logs --tail=80 db app` |
+| 重啟現有容器 | `docker compose restart` |
+| 程式碼或 Dockerfile 更新後重新建置 | `docker compose up --build -d --wait` |
+| 檢查 Compose 設定 | `docker compose config --quiet` |
+
+## Docker 常見問題
+
+### 8080 已被占用
+
+在專案根目錄建立 `.env`，或在現有檔案中新增或修改以下設定。每個鍵只保留一行。
+
+```dotenv
+DEMO_PORT=18080
+```
+
+重新執行 `docker compose up --build -d --wait`，改用 [http://localhost:18080/](http://localhost:18080/) 開啟網站。從其他電腦連線時也要改用新埠號。
+
+### 網頁打不開或操作失敗
+
+| 現象 | 檢查方式 |
+| --- | --- |
+| 啟動失敗或服務未就緒 | 先用上方指令查看容器狀態與日誌，找出第一個失敗的步驟。初始化失敗時，伺服器不會接受 HTTP 請求。 |
+| VM 內能開啟，其他電腦無法連線 | 確認使用的是 VM 的 IP，並檢查 VM 網路模式及防火牆是否允許該 TCP 埠。 |
+| 登入或修改資料回傳 403 | 直接從同一網站操作。Compose 依請求的協定、主機與埠號檢查同源，請確認代理沒有改寫 Host 或協定。 |
+| 出現 `seed.failed` | 查看日誌的 `reason`。若已有資料但缺少完成標記，或遇到未知標記，先確認資料來源，切勿直接清空資料庫。 |
+| 圖片無法顯示 | 食譜來自本地快照，圖片由瀏覽器另行載入。外部圖片失效時會顯示本地插圖，仍可閱讀食材和步驟。 |
+
+### 重啟後資料會保留嗎？
+
+會。請沿用相同的 Compose 專案名稱，預設取自目錄名稱。若搬移專案後看不到原資料，可用 `docker volume ls` 檢查舊資料卷。
+
+- `pgdata` 保存 PostgreSQL 資料與初始化完成標記。看到 `seed.skipped` 代表已完成初始化，不會重設密碼或補回刪除的資料。
+- `credentials` 保存首次產生的資料庫密碼與 JWT 金鑰。請與 `pgdata` 一起備份及還原，勿分享內容。
+- 應用程式日誌位於容器內的 `/app/logs`，移除容器後不保留。
+
+## 測試與驗收（選用）
+
+### 本機開發檢查
+
+完成本機設定並建立專用測試庫後，在專案根目錄執行以下指令。整合測試會自行在測試庫套用 Migration，請勿預先匯入展示資料。
 
 ```sh
 npm run lint
@@ -119,4 +244,28 @@ npm test
 npm run build
 ```
 
-參考 [業務需求](docs/REQUIREMENTS.md)、[API 契約](docs/API.md)、[資料庫](docs/DATABASE.md)、[認證](docs/AUTHENTICATION.md) 和 [測試策略](docs/TESTING.md)。
+### Docker 完整回歸測試
+
+下列流程使用獨立的 Compose 專案，不必先啟動展示環境。
+
+```sh
+docker compose -f compose.test.yaml up --build --abort-on-container-exit --exit-code-from tests
+```
+
+查看 Vitest 結果與 `tests` 容器的退出碼，`0` 表示成功。測試庫使用 PostgreSQL 16 與 tmpfs，停止後資料即消失。確認結果後執行下列指令移除測試容器。
+
+```sh
+docker compose -f compose.test.yaml down
+```
+
+### 持久化驗收（Linux）
+
+```sh
+sh docker/smoke.sh
+```
+
+腳本檢查首次資料筆數、首頁、Swagger、18 支 API 定義、註冊登入、食譜增修刪及收藏，再分別驗證容器重啟和移除重建後的資料。每次執行都會建立並保留一組專用資料卷，終端機會列出專案名稱。若預設的 18080 已被占用，可改用 `CHECK_PORT=18081 sh docker/smoke.sh`。
+
+## 專案文件
+
+[業務需求](docs/REQUIREMENTS.md) · [API 契約](docs/API.md) · [資料庫](docs/DATABASE.md) · [認證](docs/AUTHENTICATION.md) · [測試策略](docs/TESTING.md)

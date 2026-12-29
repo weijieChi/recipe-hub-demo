@@ -7,21 +7,25 @@ import type { recipesService } from './modules/recipes/recipes.service.js';
 import type { usersService } from './modules/users/users.service.js';
 import type { favoritesService } from './modules/favorites/favorites.service.js';
 
+/** 提供伺服器端渲染的頁面，直接呼叫業務服務，避免再向自己的 API 發送 HTTP 請求。 */
 export function pageRouter(optional: RequestHandler, recipes: ReturnType<typeof recipesService>,
   users: ReturnType<typeof usersService>, favorites: ReturnType<typeof favoritesService>) {
   const router = Router();
+  // 只將登入狀態和是否需要恢復登入交給模板，GET 本身不延長憑證效期。
   const page: RequestHandler = (req, res, next) => {
     res.set('Cache-Control', 'no-store');
     res.locals.signedIn = Boolean(accessContext(res));
     res.locals.recover = !accessContext(res) && Boolean(read(req).refresh_token);
     next();
   };
+  // 缺少有效登入時，有刷新憑證就先呈現恢復頁，否則導向登入頁。
   const member: RequestHandler = (req, res, next) => {
     if (accessContext(res)) { next(); return; }
     if (!read(req).refresh_token) { res.redirect('/auth/login'); return; }
     res.render('restore', { title: '恢復登入', protectedPage: true });
   };
   const secure = [optional, page, member];
+  // 首頁、本人食譜與收藏清單共用列表模板，查詢範圍由當前路徑及登入身分決定。
   const browse: RequestHandler = async (req, res) => {
     const home = req.path === '/';
     const mine = req.path.startsWith('/recipes/mine');
@@ -35,6 +39,7 @@ export function pageRouter(optional: RequestHandler, recipes: ReturnType<typeof 
     const data = home ? await recipes.list({ ...query, sort: random ? 'random' : 'recent' }, accessContext(res)?.userId)
       : mine ? await recipes.mine(query, authenticated(res).userId)
       : await favorites.list(authenticated(res).userId, query, saved);
+    // 保留搜尋字詞與每頁筆數，切換推薦模式時由呼叫端指定第一頁。
     function url(num: number, shuffle = false) {
       const params = new URLSearchParams({ page: String(num), pageSize: String(pageSize) });
       if (q) params.set('q', q);
@@ -49,6 +54,7 @@ export function pageRouter(optional: RequestHandler, recipes: ReturnType<typeof 
   router.get('/', optional, page, browse);
   router.get(['/favorites', '/favorites/unfavorited', '/recipes/mine'], ...secure, browse);
   router.get('/recipes/new', ...secure, (_req, res) => { res.render('editor', { title: '建立食譜' }); });
+  // 公開詳情與編輯頁共用查詢，只有建立者可以取得編輯表單。
   const detail: RequestHandler = async (req, res) => {
     const params = recipeParams.safeParse(req.params);
     if (!params.success) throw new ApiError('VALIDATION_ERROR');

@@ -6,6 +6,7 @@ import { authenticated, clearHeaders } from '../auth/auth.api.routes.js';
 import { changePasswordBody, currentUser } from './users.dto.js';
 import type { usersService } from './users.service.js';
 
+/** 查詢、改密碼及刪帳都取用已驗證的身分，敏感操作成功後才清除登入 Cookie。 */
 export function registerUsers(api: Api, service: ReturnType<typeof usersService>,
   clear: (res: Response) => void, logger: AppLogger) {
   const common = { tags: ['Users'], auth: 'access' } as const;

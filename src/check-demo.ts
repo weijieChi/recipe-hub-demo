@@ -3,6 +3,7 @@ import { waitForDatabase } from './server.js';
 import { createDatabase } from './shared/db/prisma.js';
 import { createLogger } from './shared/logging/logger.js';
 
+/** 在展示容器執行 Migration 前核對資料庫目標並測試連線，防止誤用外部開發庫。 */
 export async function checkDemo() {
   const config = loadConfig();
   const url = new URL(config.DATABASE_URL);

@@ -4,6 +4,7 @@ import { accessContext, authenticated } from '../auth/auth.api.routes.js';
 import { listQuery, recipeBody, recipeDetail, recipePage, recipeParams, savedRecipe } from './recipes.dto.js';
 import type { recipesService } from './recipes.service.js';
 
+/** 公開列表與詳情可依登入者顯示收藏狀態，新增、修改與刪除則要求有效身分。 */
 export function registerRecipes(api: Api, service: ReturnType<typeof recipesService>) {
   const base = '/api/recipes';
   const item = base + '/:recipeId';
@@ -34,6 +35,7 @@ export function registerRecipes(api: Api, service: ReturnType<typeof recipesServ
   }, async ({ body, res }) => {
     if (!body) throw new ApiError('VALIDATION_ERROR');
     const saved = await service.create(authenticated(res).userId, body);
+    // 建立成功時透過 Location 標頭提供新食譜的 API 路徑。
     res.location(base + '/' + saved.id);
     return saved;
   });

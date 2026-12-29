@@ -1,6 +1,7 @@
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../../generated/prisma/client.js';
 
+/** 建立使用 PostgreSQL 連線池的 Prisma Client，統一時區並限制連線與查詢等待時間。 */
 export function createDatabase(connectionString: string) {
   const adapter = new PrismaPg({
     connectionString,
@@ -13,6 +14,7 @@ export function createDatabase(connectionString: string) {
   return new PrismaClient({ adapter });
 }
 
+/** 核對初始 Migration、未完成的遷移與四張業務表，避免在結構不完整時提供服務。 */
 export async function checkSchema(db: PrismaClient) {
   const [result] = await db.$queryRaw<{ ready: boolean }[]>`
     SELECT EXISTS (

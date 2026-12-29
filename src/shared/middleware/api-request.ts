@@ -2,6 +2,7 @@ import express, { type RequestHandler } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { ApiError } from '../api/error.dto.js';
 
+/** 修改請求優先檢查 Origin，缺少時才採用 Referer。展示容器依直接連線的主機判斷同源。 */
 export function sameOrigin(expected: string): RequestHandler {
   return (req, _res, next) => {
     const origin = req.get('origin') ?? URL.parse(req.get('referer') ?? '')?.origin;
@@ -18,6 +19,7 @@ export function sameOrigin(expected: string): RequestHandler {
 }
 
 const parser: RequestHandler = express.json({ limit: 256 * 1024 });
+/** 先確認媒體類型再解析 JSON，分別處理請求過大與格式錯誤。 */
 export const jsonBody: RequestHandler = (req, res, next) => {
   if (!req.is('application/json')) throw new ApiError('UNSUPPORTED_MEDIA_TYPE');
   parser(req, res, (error: unknown) => {
@@ -32,6 +34,7 @@ export const jsonBody: RequestHandler = (req, res, next) => {
   });
 };
 
+/** 依操作名稱選擇每分鐘的請求上限，各端點使用獨立的行程內計數器。 */
 export function requestLimit(operationId: string) {
   const limit = operationId === 'refresh' ? 30 :
     ['login', 'register', 'changePassword'].includes(operationId) ? 10 : undefined;

@@ -1,3 +1,4 @@
+{{! 登入與註冊共用表單，只有註冊需要名稱，密碼自動填入用途也隨之切換。 }}
 <section class="panel"><h1>{{title}}</h1>
 <form method="post" data-form="{{#if register}}register{{else}}login{{/if}}">
 {{#if register}}<label>名稱<input required name="name" autocomplete="nickname" maxlength="100"></label>{{/if}}

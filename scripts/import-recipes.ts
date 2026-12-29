@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { recipeSchema, snapshotPath, snapshotSchema, type Recipe } from '../prisma/snapshot.js';
 import { createLogger } from '../src/shared/logging/logger.js';
 
+// 將外部食材和步驟陣列轉成多行純文字，與會員輸入使用相同格式。
 const lines = z.array(z.string()).transform(items => items.join('\n'));
 const raw = z.object({
   id: z.int().positive(), name: z.string(), ingredients: lines, instructions: lines,
@@ -19,6 +20,7 @@ async function fetchPage(skip: number): Promise<unknown> {
   return response.json();
 }
 
+/** 分頁收集通過驗證的食譜，按來源編號去重，集滿後才更新離線快照。 */
 export async function importRecipes(getPage = fetchPage, path = snapshotPath) {
   const rows = new Map<number, Recipe>();
   let skip = 0;
@@ -34,6 +36,7 @@ export async function importRecipes(getPage = fetchPage, path = snapshotPath) {
   }
   const snapshot = snapshotSchema.parse([...rows.values()].sort((a,b) => a.id - b.id).slice(0, 50));
   await mkdir(dirname(path), { recursive: true });
+  // 先寫入同目錄暫存檔，成功後再替換，避免中斷時破壞既有快照。
   const temporary = path + '.' + randomUUID();
   try {
     await writeFile(temporary, JSON.stringify(snapshot, null, 2) + '\n', 'utf8');

@@ -2,6 +2,7 @@ import winston from 'winston';
 import Transport from 'winston-transport';
 import DailyRotateFile from 'winston-daily-rotate-file';
 
+/** 將相同的結構化日誌送至主控台及按 UTC 日期輪替的檔案。 */
 export function createLogger(level: string, dirname = 'logs') {
   const consoleTransport = new winston.transports.Console({ forceConsole: true });
   const daily = new DailyRotateFile({

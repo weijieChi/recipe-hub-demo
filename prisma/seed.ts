@@ -18,6 +18,7 @@ const reasons = new Map([
   ['Insufficient recipes', '食譜快照筆數不足'],
 ]);
 
+/** 只輸出可公開的失敗原因，避免把原始連線或資料庫例外寫入日誌。 */
 export function seedFailureReason(error: unknown) {
   if (error instanceof Error) {
     const reason = reasons.get(error.message);
@@ -33,6 +34,7 @@ export function seedFailureReason(error: unknown) {
 }
 const accounts = ['admin', 'alice', 'bob', 'charlie'];
 
+/** 先核對資料庫與完成標記，僅允許未初始化且四張表都空白的資料庫寫入。 */
 export async function needsSeed(db: Db, target: Target) {
   const [row] = await db.$queryRaw<{ db: string; schema: string; marker: string | null }[]>`
     SELECT current_database() AS db, current_schema() AS schema,
@@ -50,6 +52,7 @@ function stableId(namespace: number, id: number) {
   return `00000000-0000-4000-800${String(namespace)}-${id.toString(16).padStart(12, '0')}`;
 }
 
+/** 以固定亂數種子重現展示資料，每個會員各自做不重複抽樣。 */
 export function selectRecipes(rows: Recipe[]) {
   let seed = 42;
   return accounts.map(() => {
@@ -63,6 +66,7 @@ export function selectRecipes(rows: Recipe[]) {
   });
 }
 
+/** 在交易外讀取快照並計算密碼雜湊，縮短資料庫交易持續時間。 */
 export async function prepareSeed() {
   const rows = await readSnapshot();
   const users: Prisma.UserCreateManyInput[] = await Promise.all(accounts.map(async (name, i) => ({
@@ -79,6 +83,7 @@ export async function prepareSeed() {
   return { users, system, member };
 }
 
+/** 在交易內再次確認狀態，驗證筆數後才寫入完成標記，任何一步失敗都會回滾。 */
 export async function writeSeed(tx: Db, target: Target, data: Awaited<ReturnType<typeof prepareSeed>>) {
   if (!await needsSeed(tx, target)) return false;
   await tx.user.createMany({ data: data.users });
@@ -98,6 +103,7 @@ export async function seed(db: ReturnType<typeof createDatabase>, target: Target
   return db.$transaction(tx => writeSeed(tx, target, data));
 }
 
+/** 依模式核對允許的資料庫名稱，拒絕可能改變連線目標的額外參數。 */
 export function seedConfig(env: NodeJS.ProcessEnv) {
   const { NODE_ENV, DATABASE_URL: url } = parseDatabaseConfig(env);
   const test = NODE_ENV === 'test';

@@ -1,3 +1,4 @@
+/* 以小螢幕為預設，較寬的視窗再依下方斷點擴充欄數與導覽。 */
 *{box-sizing:border-box}
 :root{--ink:#173e32;--green:#205640;--orange:#b74421;--line:#dce1d6;--cream:#fffaf0;color:var(--ink);background:#fdfcf8;font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;overflow-wrap:anywhere}
@@ -6,6 +7,7 @@ main{flex:1;padding-block:22px 54px}
 a{color:var(--green);font-weight:650;text-underline-offset:5px}
 a:hover{color:var(--orange)}
 header{background:white;border-bottom:1px solid var(--line)}
+/* 導覽與操作列允許換行，避免窄螢幕上的按鈕互相遮擋。 */
 .bar,.row,.actions,nav,.brand{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .bar,.row{justify-content:space-between}
 .bar{padding-block:12px}
@@ -40,11 +42,13 @@ small,.muted,footer,dt{color:#536c60;font-size:.9rem}
 .search input{border:none;padding-inline:10px}
 .heading{margin:30px 0 18px}
 .heading h2{margin:0}
+/* 單欄容器允許內容縮窄，避免長食譜名稱撐開整頁。 */
 .grid,.columns,.detail{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 article{min-width:0;border-bottom:1px solid var(--line);padding-bottom:15px}
 .card{display:block}
 .photo,.empty{background:#eef1e7;border-radius:18px;display:grid;place-items:center;color:#496450;overflow:hidden}
 .photo{aspect-ratio:1.55}
+/* 無圖片或遠端載入失敗時，使用本機插圖搭配文字提示。 */
 .photo:not(:has(img)){background:#eef1e7 url('/assets/plate.svg') center 37% / 30% 44% no-repeat;align-items:end;padding-bottom:11%}
 .photo img{width:100%;height:100%;min-height:0;object-fit:cover;transition:transform .25s}
 .card:hover img{transform:scale(1.04)}
@@ -65,6 +69,7 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0}
 dd{margin:0 0 16px}
 #notice{position:sticky;top:0;padding:12px;background:#ffe0cb;color:#83290b;text-align:center;z-index:2}
 footer{border-top:1px solid var(--line);padding:22px 0}
+/* 中型畫面使用雙欄清單，食材與步驟並排。 */
 @media(min-width:560px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hero,.intro{padding:40px 5%}
@@ -73,6 +78,7 @@ footer{border-top:1px solid var(--line);padding:22px 0}
 .hero .eyebrow{max-width:none}
 .columns,.detail{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:40px}
 }
+/* 寬螢幕展開完整導覽，食譜清單增加到三欄。 */
 @media(min-width:900px){
 .menu{display:none}
 nav,nav.open{display:flex;width:auto;gap:8px}
