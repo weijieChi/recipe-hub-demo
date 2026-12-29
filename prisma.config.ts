@@ -1,11 +1,11 @@
 import { defineConfig } from 'prisma/config';
-import { loadEnvFile } from 'node:process';
-import { existsSync } from 'node:fs';
+import { loadEnvironment, parseDatabaseConfig } from './src/config.js';
 
-if (existsSync('.env')) loadEnvFile();
-const url = process.env.NODE_ENV === 'test' ? process.env.TEST_DATABASE_URL : process.env.DATABASE_URL;
+// postinstall generates the client before runtime credentials are available.
+const env = loadEnvironment();
+const datasource = process.argv[2] === 'generate' ? undefined : { url: parseDatabaseConfig(env).DATABASE_URL };
 export default defineConfig({
   schema: 'prisma/schema.prisma',
   migrations: { path: 'prisma/migrations', seed: 'tsx prisma/seed.ts' },
-  datasource: { url: url ?? '' },
+  datasource,
 });

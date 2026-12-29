@@ -32,3 +32,6 @@
 | P11 | Compose 獨立 DB、乾淨 clone 啟動、持久化、完整回歸與 README | seeding §7–9、DEPLOYMENT 本機段落、TESTING §2.8 | 0 |
 
 P03 可用隔離 fixture 驗證資料約束，P06–P10 的測試也應可獨立建立 fixture。P04 的標記決策不應迫使其他功能依賴展示帳號。P05 用測試專用路由驗證註冊機制，不在產品新增示範 API。
+
+### P06.2 共用環境設定
+統一應用、Prisma CLI、Seed 與整合測試的載入與 Zod 驗證，保留測試隔離、D12 與無憑證產生 Client 的能力。

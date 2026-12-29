@@ -5,19 +5,16 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import request from 'supertest';
 import { createApp } from '../../src/app.js';
-import { parseConfig } from '../../src/config.js';
+import { loadConfig } from '../../src/config.js';
 import { startServer } from '../../src/server.js';
 import { createLogger } from '../../src/shared/logging/logger.js';
 import { createDatabase } from '../../src/shared/db/prisma.js';
-import { existsSync } from 'node:fs';
-import { loadEnvFile } from 'node:process';
 import { beforeAll, expect, it } from 'vitest';
 import { checkSchema } from '../../src/shared/db/prisma.js';
 import { migrateTestDatabase } from '../db.js';
 
 let db: Awaited<ReturnType<typeof migrateTestDatabase>>;
 beforeAll(async () => {
-  if (existsSync('.env')) loadEnvFile();
   db = await migrateTestDatabase();
   return () => db.$disconnect();
 }, 75_000);
@@ -47,8 +44,8 @@ it('reads a PostgreSQL timestamp with an explicit +08 offset as UTC ISO', async 
 it('serves health only after readiness and drains on SIGTERM', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'recipe-server-'));
   const logger = createLogger('info', dir);
-  const config = parseConfig({
-    NODE_ENV: 'test', TEST_DATABASE_URL: process.env.TEST_DATABASE_URL,
+  const config = loadConfig({
+    ...process.env, NODE_ENV: 'test',
     APP_ORIGIN: 'http://localhost', JWT_SECRET: randomUUID(),
   });
   config.PORT = 0;

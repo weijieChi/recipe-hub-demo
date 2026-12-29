@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { hash } from 'bcryptjs';
-import { z } from 'zod';
+import { loadEnvironment, parseDatabaseConfig } from '../src/config.js';
 import { checkSchema, createDatabase } from '../src/shared/db/prisma.js';
 import type { Prisma } from '../src/generated/prisma/client.js';
 import { createLogger } from '../src/shared/logging/logger.js';
@@ -77,9 +77,9 @@ export async function seed(db: ReturnType<typeof createDatabase>, target: Target
 }
 
 export function seedConfig(env: NodeJS.ProcessEnv) {
-  const test = env.NODE_ENV === 'test';
+  const { NODE_ENV, DATABASE_URL: url } = parseDatabaseConfig(env);
+  const test = NODE_ENV === 'test';
   const database = test ? 'recipehub_test' : 'recipehub';
-  const url = z.url({ protocol: /^postgres(ql)?$/ }).parse(test ? env.TEST_DATABASE_URL : env.DATABASE_URL);
   const parsed = new URL(url);
   if (!parsed.hostname || parsed.pathname !== '/' + database || parsed.search || parsed.hash) {
     throw new Error('Unexpected target');
@@ -93,7 +93,7 @@ if (import.meta.main) {
   const start = Date.now();
   logger.info('seed.started');
   try {
-    const { url, target } = seedConfig(process.env);
+    const { url, target } = seedConfig(loadEnvironment());
     const db = createDatabase(url);
     try {
       const created = await seed(db, target);

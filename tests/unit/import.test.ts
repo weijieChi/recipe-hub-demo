@@ -7,7 +7,7 @@ import { readSnapshot, snapshotSchema } from '../../prisma/snapshot.js';
 import { seedConfig, selectRecipes } from '../../prisma/seed.js';
 
 it('accepts the PostgreSQL target only in the matching environment', () => {
-  const env = { DATABASE_URL: 'postgresql://localhost/recipehub' };
+  const env = { NODE_ENV: 'development', DATABASE_URL: 'postgresql://localhost/recipehub' };
   expect(seedConfig(env).target.fresh).toBe(false);
   const test = { ...env, NODE_ENV: 'test', SEED_FRESH_DATABASE: 'recipehub_test' };
   expect(() => seedConfig(test)).toThrow();

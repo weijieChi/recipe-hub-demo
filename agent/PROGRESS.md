@@ -79,3 +79,8 @@ P06 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 
 - 共用 Prisma 連線固定 UTC，保留 TIMESTAMPTZ(3) 與 API 的 UTC ISO 8601。詳見 T11。
 - recipehub_test 修正前新增三項皆失敗，修正後 npm test 10 檔 53/53 通過，含 Refresh 延期。lint、typecheck、build 通過。未修改既有資料或 PostgreSQL 全域設定。
+
+## P06.2 統一環境設定
+
+- loadEnvironment 檢查可選 .env，程序變數優先，不改寫 process.env。parseDatabaseConfig 共用模式與 URL 檢查，HTTP 另驗證應用設定。SEED_FRESH_DATABASE 僅接受程序傳入。
+- 沙箱內測試庫驗證失敗，沙箱外 npm.cmd test 直接讀 .env，10 檔 54/54 通過。lint、typecheck、build、db:generate 通過。另在無 .env 與資料庫變數的 tests 目錄確認 generate 成功、validate 因缺 NODE_ENV 中止。未對開發庫執行 Seed。

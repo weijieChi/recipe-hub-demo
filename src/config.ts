@@ -16,20 +16,31 @@ const settings = z.object({
   LOG_LEVEL: z.enum(['error', 'warn', 'info', 'http', 'verbose', 'debug', 'silly']).default('info'),
 });
 
-export function parseConfig(env: NodeJS.ProcessEnv) {
-  const key = env.NODE_ENV === 'test' ? 'TEST_DATABASE_URL' : 'DATABASE_URL';
-  const result = settings.safeParse(env);
+export function parseDatabaseConfig(env: NodeJS.ProcessEnv) {
+  const mode = settings.shape.NODE_ENV.safeParse(env.NODE_ENV);
+  if (!mode.success) throw new Error('Invalid configuration: NODE_ENV');
+  const test = mode.data === 'test';
+  const key = test ? 'TEST_DATABASE_URL' : 'DATABASE_URL';
   const db = database.safeParse(env[key]);
-  if (!result.success || !db.success) {
-    const invalid = result.error?.issues.map(issue => issue.path.join('.')) ?? [];
-    if (!db.success) invalid.push(key);
-    throw new Error(`Invalid configuration: ${[...new Set(invalid)].join(', ')}`);
+  if (!db.success) throw new Error(`Invalid configuration: ${key}`);
+  const url = new URL(db.data);
+  if (test && (url.pathname !== '/recipehub_test' || url.search || url.hash)) {
+    throw new Error('Unexpected target for TEST_DATABASE_URL');
   }
-  return { ...result.data, DATABASE_URL: db.data };
+  return { NODE_ENV: mode.data, DATABASE_URL: db.data };
 }
 
-export function loadConfig(env = process.env, file = '.env') {
-  if (!existsSync(file)) return parseConfig(env);
+export function parseConfig(env: NodeJS.ProcessEnv) {
+  const result = settings.safeParse(env);
+  if (!result.success) {
+    const invalid = result.error.issues.map(issue => issue.path.join('.'));
+    throw new Error(`Invalid configuration: ${[...new Set(invalid)].join(', ')}`);
+  }
+  return { ...result.data, ...parseDatabaseConfig(env) };
+}
+
+export function loadEnvironment(env = process.env, file = '.env'): NodeJS.ProcessEnv {
+  if (!existsSync(file)) return { ...env };
   const entries = new Map<string, string>();
   for (const [i, line] of readFileSync(file, 'utf8').split(/\r?\n/).entries()) {
     if (!line.trim() || line.trimStart().startsWith('#')) continue;
@@ -40,5 +51,11 @@ export function loadConfig(env = process.env, file = '.env') {
     }
     entries.set(key, value);
   }
-  return parseConfig({ ...Object.fromEntries(entries), ...env });
+  // Fresh seed authorization must be supplied for the current command only.
+  entries.delete('SEED_FRESH_DATABASE');
+  return { ...Object.fromEntries(entries), ...env };
+}
+
+export function loadConfig(env = process.env, file = '.env') {
+  return parseConfig(loadEnvironment(env, file));
 }

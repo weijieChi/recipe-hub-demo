@@ -1,5 +1,3 @@
-import { existsSync } from 'node:fs';
-import { loadEnvFile } from 'node:process';
 import { compare, getRounds } from 'bcryptjs';
 import { expect, it } from 'vitest';
 import { migrateTestDatabase } from '../db.js';
@@ -7,7 +5,6 @@ import { needsSeed, prepareSeed, writeSeed, type Target } from '../../prisma/see
 import { checkSchema } from '../../src/shared/db/prisma.js';
 
 it('initializes once, rolls back failures and preserves subsequent edits', async () => {
-  if (existsSync('.env')) loadEnvFile();
   const db = await migrateTestDatabase();
   const target: Target = { database: 'recipehub_test', fresh: true };
   const rollback = new Error('rollback test fixtures');

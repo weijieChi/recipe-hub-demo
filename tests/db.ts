@@ -2,15 +2,11 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { createDatabase } from '../src/shared/db/prisma.js';
+import { loadEnvironment, parseDatabaseConfig } from '../src/config.js';
 
 export function testUrl(env: NodeJS.ProcessEnv) {
-  const value = env.TEST_DATABASE_URL;
-  const url = value && URL.parse(value);
-  if (env.NODE_ENV !== 'test' || !value || !url || !/^postgres(ql)?:$/.test(url.protocol)
-    || url.pathname !== '/recipehub_test' || url.search || url.hash || !url.hostname) {
-    throw new Error('Expected isolated recipehub_test database');
-  }
-  return value;
+  if (env.NODE_ENV !== 'test') throw new Error('Expected test environment');
+  return parseDatabaseConfig(env).DATABASE_URL;
 }
 
 export function verifyDatabase(name: string | undefined) {
@@ -18,7 +14,7 @@ export function verifyDatabase(name: string | undefined) {
 }
 
 export async function migrateTestDatabase() {
-  const url = testUrl(process.env);
+  const url = testUrl(loadEnvironment());
   const db = createDatabase(url);
   try {
     const [row] = await db.$queryRaw<{ name: string }[]>`SELECT current_database() AS name`;
@@ -26,7 +22,7 @@ export async function migrateTestDatabase() {
     const manifest = createRequire(import.meta.url).resolve('prisma/package.json');
     const cli = join(dirname(manifest), 'build/index.js');
     execFileSync(process.execPath, [cli, 'migrate', 'deploy'], {
-      env: { ...process.env, DATABASE_URL: url, TEST_DATABASE_URL: url },
+      env: { ...process.env, NODE_ENV: 'test', TEST_DATABASE_URL: url },
       stdio: 'ignore', timeout: 60_000,
     });
     return db;

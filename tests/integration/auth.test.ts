@@ -1,13 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { existsSync } from 'node:fs';
-import { loadEnvFile } from 'node:process';
 import { compare } from 'bcryptjs';
 import request from 'supertest';
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { createApp } from '../../src/app.js';
 import { createAuth } from '../../src/composition.js';
-import { parseConfig } from '../../src/config.js';
+import { loadConfig } from '../../src/config.js';
 import { extendRefresh } from '../../src/modules/auth/refresh-token.repository.js';
 import { digest, issueAccess, verifyAccess } from '../../src/modules/auth/tokens.js';
 import { migrateTestDatabase } from '../db.js';
@@ -18,7 +16,6 @@ const secret = randomUUID();
 const logger = { info: vi.fn(), error: vi.fn() };
 const emails: string[] = [];
 beforeAll(async () => {
-  if (existsSync('.env')) loadEnvFile();
   db = await migrateTestDatabase();
   return () => db.$disconnect();
 }, 75000);
@@ -27,7 +24,7 @@ afterEach(async () => {
 });
 
 function app(url = origin) {
-  const config = parseConfig({ NODE_ENV: 'test', TEST_DATABASE_URL: process.env.TEST_DATABASE_URL,
+  const config = loadConfig({ ...process.env, NODE_ENV: 'test', BCRYPT_ROUNDS: '10',
     JWT_SECRET: secret, APP_ORIGIN: url });
   return createApp({ logger, origin: url, ...createAuth(db, config, logger) });
 }
