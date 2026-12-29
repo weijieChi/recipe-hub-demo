@@ -24,11 +24,11 @@ services:
         condition: service_healthy
     environment:
       PORT: "8080"
-      APP_ORIGIN: "http://localhost:${DEMO_PORT-8080}"
+      APP_ORIGIN: "http://${DEMO_HOST-localhost}:${DEMO_PORT-8080}"
       LOG_LEVEL: "${LOG_LEVEL-info}"
       BCRYPT_ROUNDS: "${BCRYPT_ROUNDS-10}"
     ports:
-      - "127.0.0.1:${DEMO_PORT-8080}:8080"
+      - "${DEMO_PORT-8080}:8080"
     volumes:
       - credentials:/run/recipehub:ro
     stop_grace_period: 15s

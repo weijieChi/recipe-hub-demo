@@ -29,13 +29,23 @@ docker compose logs --tail=60 app
 | API 定義 | [OpenAPI 3.1](http://localhost:8080/openapi.json) |
 | 健康檢查 | [healthz](http://localhost:8080/healthz) |
 
-**Docker 在 Linux VM，瀏覽器在另一台電腦**時，請在瀏覽器所在的電腦執行 SSH 轉送，保持終端機開啟。將 user 和 vm-host 替換成 VM 的帳號與主機名稱或 IP。
+### 從其他電腦連線
 
-```sh
-ssh -N -L 8080:127.0.0.1:8080 user@vm-host
+Compose 在所有主機網路介面發布網頁埠。資料庫沒有發布主機埠。這是 HTTP 展示環境，使用公開的假帳號，請以防火牆限制在可信任的網路內。
+
+若 Docker 跑在 Linux VM，將專案根目錄 `.env` 的 `DEMO_HOST` 設成所有人用來連線的 VM IP 或主機名稱，不含協定、埠號或路徑。例如 VM 位址為 192.168.1.20 時，在 `.env` 加入以下一行。
+
+```dotenv
+DEMO_HOST=192.168.1.20
 ```
 
-接著用上表的 localhost 網址。展示版只綁定主機的 127.0.0.1，不對區域網路公開 HTTP 或 PostgreSQL。請使用 `localhost` 開啟網頁，若改用 127.0.0.1 或 VM IP，修改操作可能因 Origin 不符回 403。
+在 VM 的專案目錄套用設定。
+
+```sh
+docker compose up --build -d
+```
+
+所有用戶端都用同一個網址，例如 http://192.168.1.20:8080/ 。使用其他別名可能可以瀏覽，但登入、註冊及修改資料會因同源檢查回 403。未指定 DEMO_HOST 時，預設網址為 http://localhost:8080/ 。
 
 ## 試用展示資料
 
@@ -72,9 +82,9 @@ docker compose up -d
 
 ## 設定與排錯
 
-乾淨 clone 建議直接使用預設值。若 8080 已被占用，可在專案根目錄的 `.env` 加入 `DEMO_PORT=18080`，再執行 `docker compose up -d`。瀏覽器改用 http://localhost:18080/，SSH 轉送兩端也要改成 18080。
+若 8080 已被占用，可在專案根目錄的 `.env` 加入 `DEMO_PORT=18080`，再執行 `docker compose up -d`。瀏覽器網址的埠號也要改成 18080。
 
-Compose 僅引用 DEMO_PORT、LOG_LEVEL（預設 info）和 BCRYPT_ROUNDS（預設 10）。開發用的 DATABASE_URL、TEST_DATABASE_URL、JWT_SECRET 和 APP_ORIGIN 不會帶進展示容器。不要提交私人 .env。每行使用一組 KEY=value，避免重複鍵。Compose 由 CLI 解析主機 .env，可先執行 `docker compose config --quiet` 檢查。容器內另由 Zod 驗證生效值，不會讀取主機原檔。
+Compose 僅引用 DEMO_HOST、DEMO_PORT、LOG_LEVEL（預設 info）和 BCRYPT_ROUNDS（預設 10）。開發用的 DATABASE_URL、TEST_DATABASE_URL、JWT_SECRET 和 APP_ORIGIN 不會帶進展示容器。不要提交私人 .env。每行使用一組 KEY=value，避免重複鍵。Compose 由 CLI 解析主機 .env，可先執行 `docker compose config --quiet` 檢查。容器內另由 Zod 驗證生效值，不會讀取主機原檔。
 
 | 現象 | 檢查方法 |
 | --- | --- |

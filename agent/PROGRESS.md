@@ -119,3 +119,6 @@ P11 單機展示已實作，Docker 實機驗收待 Linux VM 執行。階段範�
 - A／B：完成 Dockerfile、Compose、啟動檢查、暫存測試庫、Linux 驗收腳本及 README。不涉及雲端或 VM 部署。Prisma CLI 及 tsx 為啟動所需，保留在正式依賴。詳見 D19。
 - C：本機 lint、typecheck、build、npm test（recipehub_test，16 檔 78/78）通過。Windows 暫存目錄用 git checkout-index 匯出待提交檔，無 .env，npm ci、build、prune --omit=dev 後能載入 Prisma CLI、tsx、Handlebars，prepareSeed 回 4/50/20。YAML 解析、shell 與 smoke.mjs 語法、阻擋 localhost DB 檢查通過。
 - D：此機沒有 Docker CLI／Engine，無可用 WSL Linux 環境。尚未驗證 Docker Compose config、映像建置、容器啟動、網路隔離、Volume 重啟、離線瀏覽、tmpfs 回歸。保留查核表相關空格。於 Linux VM 依 README 執行，見 T16。
+
+### P11 網路存取調整
+- 依 VM 紀錄，原版 app、db healthy，localhost 回 200，Docker 回歸 78/78。改為發布所有介面的 HTTP 埠，以 DEMO_HOST 保留精確同源比對。模擬三種主機設定檢查 YAML、同源及跨源請求通過。新版尚未在 VM 重建。
