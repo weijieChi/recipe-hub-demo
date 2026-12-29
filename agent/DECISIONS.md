@@ -20,3 +20,4 @@
 | D14 | P06 認證 | Swagger UI 維持整合 dev。Refresh 使用 PostgreSQL 毫秒精度判斷到期與延期，Cookie TTL 由 DB 剩餘秒數向下取整。Access JWT 由 Node.js 簽發，驗證時另查上游紀錄、會員與 Stamp。 |
 | D15 | P07 會員 | bcrypt 比對與雜湊在交易外完成，寫入前以 FOR UPDATE 鎖定同一會員並重驗 Stamp，再於同一交易更新密碼、Stamp 及撤銷所有登入。刪帳以本人 UUID 和 Stamp 限定單次刪除。 |
 | D16 | P08 食譜 | strpos 搭配 lower 做字面子字串搜尋。分頁及總數用 RepeatableRead，避免超出末頁時遺失總數。交易內 FOR KEY SHARE 確認作者仍存在，修改與刪除均以 ID、作者和 user 來源作為原子條件。 |
+| D17 | P09 收藏 | 交易內以 FOR KEY SHARE 確認會員及食譜，唯一約束搭配 skipDuplicates 保留首次收藏時間。DELETE 限本人且允許零筆。API §4.6 明禁 sort，兩個收藏清單均回 400，其他未定義參數忽略。 |

@@ -14,13 +14,19 @@ const select = { id: true, name: true };
 
 export function recipesRepository(db: PrismaClient) {
   return {
-    async list({ page, pageSize, q, sort }: ListQuery, viewer?: string) {
-      const filter = q ? Prisma.sql`WHERE strpos(lower(r.name), lower(${q})) > 0` : Prisma.empty;
-      const order = sort === 'random' ? Prisma.sql`random()` : Prisma.sql`r.created_at DESC, r.id DESC`;
+    async list({ page, pageSize, q, sort }: ListQuery, viewer?: string, favorited?: boolean) {
+      const join = favorited ? Prisma.sql`JOIN favorites fav ON fav.recipe_id = r.id AND fav.user_id = ${viewer}::uuid`
+        : Prisma.empty;
+      const search = q ? Prisma.sql`strpos(lower(r.name), lower(${q})) > 0` : Prisma.sql`TRUE`;
+      const exclude = favorited === false ? Prisma.sql`AND NOT EXISTS (
+        SELECT 1 FROM favorites f WHERE f.recipe_id = r.id AND f.user_id = ${viewer}::uuid)` : Prisma.empty;
+      const filter = Prisma.sql`WHERE ${search} ${exclude}`;
+      const order = favorited ? Prisma.sql`fav.created_at DESC, fav.id DESC`
+        : sort === 'random' ? Prisma.sql`random()` : Prisma.sql`r.created_at DESC, r.id DESC`;
       const [counts, items] = await db.$transaction([
-        db.$queryRaw<{ total: number }[]>`SELECT count(*)::int AS total FROM recipes r ${filter}`,
+        db.$queryRaw<{ total: number }[]>`SELECT count(*)::int AS total FROM recipes r ${join} ${filter}`,
         db.$queryRaw<Summary[]>`SELECT ${fields(viewer)}
-          FROM recipes r LEFT JOIN users u ON u.id = r.created_by_id ${filter}
+          FROM recipes r ${join} LEFT JOIN users u ON u.id = r.created_by_id ${filter}
           ORDER BY ${order} LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`,
       ], { isolationLevel: 'RepeatableRead' });
       return { items, total: counts[0]?.total ?? 0 };

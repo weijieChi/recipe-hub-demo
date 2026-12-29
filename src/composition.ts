@@ -12,6 +12,9 @@ import type { Api } from './shared/api/register-api-route.js';
 import { recipesRepository } from './modules/recipes/recipes.repository.js';
 import { recipesService } from './modules/recipes/recipes.service.js';
 import { registerRecipes } from './modules/recipes/recipes.api.routes.js';
+import { registerFavorites } from './modules/favorites/favorites.api.routes.js';
+import { favoritesService } from './modules/favorites/favorites.service.js';
+import { favoritesRepository } from './modules/favorites/favorites.repository.js';
 
 export function createApiModules(db: ReturnType<typeof createDatabase>, config: ReturnType<typeof loadConfig>,
   logger: Parameters<typeof authRoutes>[1]) {
@@ -22,7 +25,9 @@ export function createApiModules(db: ReturnType<typeof createDatabase>, config: 
   return { auth: routes.auth, register(api: Api) {
     routes.register(api);
     registerUsers(api, members, routes.clear, logger);
-    registerRecipes(api, recipesService(recipesRepository(db)));
+    const recipes = recipesRepository(db);
+    registerFavorites(api, favoritesService(favoritesRepository(db), recipes));
+    registerRecipes(api, recipesService(recipes));
   } };
 }
 

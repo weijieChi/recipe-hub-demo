@@ -78,8 +78,8 @@ Co-authored-by: Codex <noreply@openai.com>
 
 ## P09 收藏與契約 4 支
 
-- [ ] listFavorites、listUnfavoritedRecipes 搜尋分頁與本人狀態一致。unfavorited 先於動態 ID 路由。addFavorite、removeFavorite 可重複，並行新增仍唯一，未知食譜 404。
-- [ ] 比對 [API](../docs/API.md) 全部 18 組 method/path、operationId、認證、DTO、成功與失敗回應，確認實際 HTTP 與 OpenAPI 一致。
+- [x] listFavorites、listUnfavoritedRecipes 搜尋分頁與本人狀態一致。unfavorited 先於動態 ID 路由。addFavorite、removeFavorite 可重複，並行新增仍唯一，未知食譜 404。
+- [x] 比對 [API](../docs/API.md) 全部 18 組 method/path、operationId、認證、DTO、成功與失敗回應，確認實際 HTTP 與 OpenAPI 一致。
 
 ## P10 頁面
 

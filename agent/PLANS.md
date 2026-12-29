@@ -35,3 +35,6 @@ P03 可用隔離 fixture 驗證資料約束，P06–P10 的測試也應可獨立
 
 ### P06.2 共用環境設定
 統一應用、Prisma CLI、Seed 與整合測試的載入與 Zod 驗證，保留測試隔離、D12 與無憑證產生 Client 的能力。
+
+### P09 驗收
+收藏與未收藏共用查詢，完整契約回歸納入 tests/integration/contracts.test.ts。驗收結果見 PROGRESS P09。

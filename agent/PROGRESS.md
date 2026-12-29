@@ -2,7 +2,7 @@
 
 P01–P03 的失敗嘗試、修正方式與驗證結果見 [除錯紀錄 T01–T07](TROUBLESHOOTING.md)。T02 為環境繞過，尚未確認根因。
 
-P08 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
+P09 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
 
 | 階段 | 狀態 | 依賴或注意事項 |
 |---|---|---|
@@ -14,7 +14,7 @@ P08 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 | P06 | 已完成 | 六支認證 API、D10、Cookie 與撤銷驗證 |
 | P07 | 已完成 | 本人查詢、改密碼、刪帳與撤銷競態，D05、D15 |
 | P08 | 已完成 | 食譜五支 API、收藏狀態與作者權限 |
-| P09 | 未開始 | P08 |
+| P09 | 已完成 | 收藏、未收藏、18 支 API 契約 |
 | P10 | 未開始 | P06–P09，所有前端頁面依 REQUIREMENTS §5 採 Mobile First RWD |
 | P11 | 未開始 | P01–P10，確認 Compose 首次初始化方式 |
 
@@ -98,3 +98,8 @@ P08 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 - A／B：新增 Recipes DTO、Repository、Service、API 及整合測試。查詢採參數化 SQL，列表與總數共用一致快照，收藏狀態以 EXISTS 計算。寫入限定本人，建立時鎖定作者。未修改 schema、開發庫或人類文件。
 - C：lint、typecheck、build 通過。修正 T14 後 npm test 12 檔 66/66 通過，含重註冊、ADMIN、刪帳競態及 Seed。建置產物 /openapi.json 200，共 14 個操作，已核對分頁欄位。未實測瀏覽器。
 - D：P09 收藏 API、P10 SSR 與圖片顯示尚未實作。
+
+## P09 收藏與契約
+- A／B：Favorites 模組及共用食譜查詢，固定路徑先註冊。本人收藏依收藏時間排序，未收藏依食譜時間排序。覆蓋五次並行新增、重複取消、不同會員隔離、搜尋分頁、同源及錯誤回應。
+- C：lint、typecheck、npm test（recipehub_test，14 檔 70/70）、build 通過。以 /openapi.json 比對 18 支 method、path、operationId、認證、參數、請求及回應欄位、狀態碼，配合 HTTP 整合測試。未逐支注入所有 500 故障。
+- D：未修改資料表、開發資料或人類文件。瀏覽器互動與 Mobile First RWD 留 P10。
