@@ -24,6 +24,7 @@
 | P04 | 手動 Import、本地 Snapshot、首次 Seed 與重跑保護 | seeding §1–9、DATABASE §9 | 0 |
 | P05 | API 註冊、錯誤格式、同源與限流、OpenAPI 3.1、Swagger UI | API-CONVENTIONS、AUTHENTICATION §7–9 | 0 |
 | P06 | Auth 全部端點與認證中介層 | API 的 Auth、AUTHENTICATION、TESTING §2.1–2.4 | 6 |
+| P06.1 | Prisma 連線固定 UTC，分別驗證時間參數與讀取 | DATABASE 時間欄位、TESTING 整合測試 | 0 |
 | P07 | 本人查詢、改密碼、刪帳號及撤銷競態 | API 的 Users、TESTING §2.3 | 3 |
 | P08 | 食譜列表、詳情、新增、修改、刪除，含收藏狀態 | API 的 Recipes、TESTING §2.5 | 5 |
 | P09 | 收藏列表、新增、移除及未收藏食譜查詢，完整契約比對 | API 的 Favorites 與 listUnfavoritedRecipes、TESTING §2.6–2.7 | 4 |

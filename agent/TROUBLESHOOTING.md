@@ -77,11 +77,18 @@
 
 ## P06 認證
 
-### T10｜Refresh 延期測試因時鐘與精度不同而失敗 · 已解決
+### T10｜Refresh 延期測試的時間偏移與毫秒精度 · 已解決
 
 - 測試用 Node.js 當下時間加十分鐘寫入 expires_at，資料庫回 23514。改由 SQL 使用資料庫時間設定測試期限。Cookie 有效秒數也由 DB 計算，避免跨主機相減。
 - 另一個邊界案例在剩餘零秒時仍延期。欄位為 TIMESTAMPTZ(3)，未指定精度的 NOW() 可能比四捨五入後的到期值早不到一毫秒。
 - 到期及延期比較統一使用 CURRENT_TIMESTAMP(3)。在同一交易測試 1201、1200、1199、0、-1 秒，並以並行 HTTP 測試確認同一筆紀錄延期且撤銷後不可恢復。兩次完整測試均通過。
+
+### T11｜Prisma adapter-pg 7.10.1 時區偏移 · 專案已避開
+
+- T10 的 23514 不能據此歸因於主機時鐘差。使用 Asia/Taipei 連線時，先前對照測試發現 Date 參數早八小時，讀回 TIMESTAMPTZ 晚八小時。兩者可能抵消。毫秒精度則是獨立問題，保留 CURRENT_TIMESTAMP(3)。
+- database.test.ts 分別驗證 Session、SQL 端 Date 與 UTC ISO 參數相等、明確 +08:00 的跨年時間讀回為正確 UTC ISO。修正前三項皆失敗。
+- createDatabase 在連線啟動時指定 UTC，涵蓋連線池每條連線。API 沿用 toISOString()，SQL 期限由資料庫計算。升級 adapter 後重跑這三項，避免只做 Date 往返測試。
+- 上游追蹤 [寫入](https://github.com/prisma/orm/issues/28629)、[讀取](https://github.com/prisma/orm/issues/26786)。
 
 ## 新增紀錄範本
 

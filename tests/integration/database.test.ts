@@ -25,6 +25,25 @@ it('recognizes the applied schema', async () => {
   await checkSchema(db);
 });
 
+it('opens PostgreSQL sessions in UTC', async () => {
+  const rows = await db.$queryRaw`SELECT current_setting('TimeZone') AS zone`;
+  expect(rows).toEqual([{ zone: 'UTC' }]);
+});
+
+// A Date round trip alone can hide opposite offsets on write and read.
+const instant = '2026-12-31T23:59:59.123Z';
+it('binds a Date to the same instant as explicit ISO UTC in PostgreSQL', async () => {
+  const rows = await db.$queryRaw`
+    SELECT ${new Date(instant)}::timestamptz(3) = ${instant}::timestamptz(3) AS matches`;
+  expect(rows).toEqual([{ matches: true }]);
+});
+
+it('reads a PostgreSQL timestamp with an explicit +08 offset as UTC ISO', async () => {
+  const [row] = await db.$queryRaw<{ value: Date }[]>`
+    SELECT TIMESTAMPTZ '2027-01-01T07:59:59.123+08:00' AS value`;
+  expect(row?.value.toISOString()).toBe(instant);
+});
+
 it('serves health only after readiness and drains on SIGTERM', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'recipe-server-'));
   const logger = createLogger('info', dir);

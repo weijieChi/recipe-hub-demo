@@ -4,6 +4,8 @@ import { PrismaClient } from '../../generated/prisma/client.js';
 export function createDatabase(connectionString: string) {
   const adapter = new PrismaPg({
     connectionString,
+    // Keep every pooled session in UTC to avoid adapter-pg timestamp offsets.
+    options: '-c timezone=UTC',
     connectionTimeoutMillis: 2000,
     statement_timeout: 3000,
     query_timeout: 4000,

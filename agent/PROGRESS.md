@@ -74,3 +74,8 @@ P06 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 - A／B：新增 Auth DTO、服務、路由、Token 工具、會員及 Refresh 資料存取，composition 註冊六支 API。Swagger UI 沿用 dev。登入與註冊依 D10 處理衝突，畫面提示留 P10。未開始 P07。
 - C：npm run lint、npm run typecheck、npm run build 通過。npm test 連續兩次 10 檔 50/50，使用 recipehub_test，清理本次 UUID 測試會員。驗證重複註冊、無密碼、JWT、Cookie、延期邊界、並行更新、撤銷及多會員隔離。編譯產物 /docs/ 和 /openapi.json 回 200，六個 operationId 相符；最後補上 Email 文件格式並以整合測試驗證。
 - D：見 T10。未在開發庫建立帳號，未實測瀏覽器互動。P07 再驗證改密碼與刪帳並行。
+
+## P06.1 Prisma 時區回歸
+
+- 共用 Prisma 連線固定 UTC，保留 TIMESTAMPTZ(3) 與 API 的 UTC ISO 8601。詳見 T11。
+- recipehub_test 修正前新增三項皆失敗，修正後 npm test 10 檔 53/53 通過，含 Refresh 延期。lint、typecheck、build 通過。未修改既有資料或 PostgreSQL 全域設定。
