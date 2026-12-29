@@ -1,0 +1,31 @@
+name: recipehub-regression
+services:
+  test-db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: recipehub_test
+    entrypoint: ["/bin/bash", "/opt/recipehub/db.sh"]
+    command: ["postgres"]
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - test-keys:/run/recipehub
+      - ./docker/db.sh:/opt/recipehub/db.sh:ro
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/10-recipehub.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "recipehub_app", "-d", "recipehub_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  tests:
+    build:
+      context: .
+      target: tests
+    depends_on:
+      test-db:
+        condition: service_healthy
+    volumes:
+      - test-keys:/run/recipehub:ro
+
+volumes:
+  test-keys:

@@ -2,7 +2,7 @@
 
 P01–P03 的失敗嘗試、修正方式與驗證結果見 [除錯紀錄 T01–T07](TROUBLESHOOTING.md)。T02 為環境繞過，尚未確認根因。
 
-P10 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
+P11 單機展示已實作，Docker 實機驗收待 Linux VM 執行。階段範圍見 [PLANS](PLANS.md)，驗收證據對應 [CHECKLIST](CHECKLIST.md)。
 
 | 階段 | 狀態 | 依賴或注意事項 |
 |---|---|---|
@@ -16,7 +16,7 @@ P10 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 | P08 | 已完成 | 食譜五支 API、收藏狀態與作者權限 |
 | P09 | 已完成 | 收藏、未收藏、18 支 API 契約 |
 | P10 | 已完成 | P06–P09，所有前端頁面依 REQUIREMENTS §5 採 Mobile First RWD |
-| P11 | 未開始 | P01–P10，確認 Compose 首次初始化方式 |
+| P11 | 待 Docker 實測 | 已提供 Compose、獨立回歸與持久化驗收腳本 |
 
 先前以 psql 驗證兩個資料庫登入及暫存表讀寫並回滾。尚未驗證 Prisma Migration、Seed、應用程式或 Compose。本次規劃未執行 npm 驗收。
 
@@ -113,3 +113,9 @@ P10 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 
 ### Seed 操作簡化
 - 移除首次 Seed 的額外環境變數，保留交易內外檢查，失敗與跳過均顯示安全原因。lint、typecheck、build、Seed 與設定相關測試 15/15 通過，未寫入開發庫。
+
+## P11 單機展示
+
+- A／B：完成 Dockerfile、Compose、啟動檢查、暫存測試庫、Linux 驗收腳本及 README。不涉及雲端或 VM 部署。Prisma CLI 及 tsx 為啟動所需，保留在正式依賴。詳見 D19。
+- C：本機 lint、typecheck、build、npm test（recipehub_test，16 檔 78/78）通過。Windows 暫存目錄用 git checkout-index 匯出待提交檔，無 .env，npm ci、build、prune --omit=dev 後能載入 Prisma CLI、tsx、Handlebars，prepareSeed 回 4/50/20。YAML 解析、shell 與 smoke.mjs 語法、阻擋 localhost DB 檢查通過。
+- D：此機沒有 Docker CLI／Engine，無可用 WSL Linux 環境。尚未驗證 Docker Compose config、映像建置、容器啟動、網路隔離、Volume 重啟、離線瀏覽、tmpfs 回歸。保留查核表相關空格。於 Linux VM 依 README 執行，見 T16。

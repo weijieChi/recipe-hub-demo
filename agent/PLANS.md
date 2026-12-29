@@ -41,3 +41,6 @@ P03 可用隔離 fixture 驗證資料約束，P06–P10 的測試也應可獨立
 
 ### P10 驗收
 以小螢幕為基準，560px 雙欄、900px 三欄與完整導覽。頁面、Session 恢復及瀏覽器實測結果見 PROGRESS P10。
+
+### P11 Linux VM 驗收
+依 README 使用乾淨 clone 執行 sh docker/smoke.sh，再以 compose.test.yaml 執行完整回歸。保留資料卷。單機以外的部署不在本階段範圍內。

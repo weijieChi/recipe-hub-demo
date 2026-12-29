@@ -109,6 +109,11 @@
 - Edge 首次測試顯示全域 document 重複宣告，導致選單無法操作。改為 ES module。瀏覽器單元測試的 Fetch 模擬改為回傳 Promise，符合實際介面。
 - 圖片快取失敗檢查和 error 事件可能重複觸發，圖片移除後再次操作父節點會失敗。處理時先移除事件並確認父節點存在。以故障圖片重跑 Edge，確認只出現提示且無未捕捉例外。
 
+### T16｜本機無 Docker · 待 Linux VM 驗收
+
+- Windows 找不到 docker、Docker Desktop CLI 或 Podman，WSL 未提供可用的 Linux 執行環境。採用無 .env 索引副本驗證安裝與精簡依賴，未將靜態解析視為容器測試。
+- Linux 上以 docker compose config --quiet 驗證組態，再依 README 執行 smoke 與獨立 tmpfs 回歸。若啟動失敗，先核對 ps -a、db 與 app 的第一個錯誤，不刪除展示卷。
+
 ## 新增紀錄範本
 
 只保留已脫敏的錯誤摘要。不得貼上完整連線字串、Cookie、Token、密碼、雜湊或環境檔。沒有驗證的推測須明確標註。

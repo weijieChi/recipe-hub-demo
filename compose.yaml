@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_DB: recipehub
+    entrypoint: ["/bin/bash", "/opt/recipehub/db.sh"]
+    command: ["postgres"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - credentials:/run/recipehub
+      - ./docker/db.sh:/opt/recipehub/db.sh:ro
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/10-recipehub.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "recipehub_app", "-d", "recipehub"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      APP_ORIGIN: "http://localhost:${DEMO_PORT-8080}"
+      LOG_LEVEL: "${LOG_LEVEL-info}"
+      BCRYPT_ROUNDS: "${BCRYPT_ROUNDS-10}"
+    ports:
+      - "127.0.0.1:${DEMO_PORT-8080}:8080"
+    volumes:
+      - credentials:/run/recipehub:ro
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 60s
+
+volumes:
+  pgdata:
+  credentials:

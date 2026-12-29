@@ -97,3 +97,5 @@ Co-authored-by: Codex <noreply@openai.com>
 - [ ] 執行 docker compose up --build -d，檢查 docker compose ps、脫敏日誌、健康端點與 Swagger。驗證首次 Migration、Seed 筆數，再登入操作。啟動失敗不得開始接收 HTTP。
 - [ ] 建立、修改、收藏及刪除展示資料，執行 docker compose restart，再執行 docker compose down 和 docker compose up -d。兩次都驗證修改保留、已刪資料未復原、Seed 跳過。不使用 down -v。
 - [ ] 映像建好後在無外部 API 下驗證啟動、瀏覽及圖片 fallback。完整回歸並依 README 重走啟動、操作與停止流程，核對 Git 已包含所有必要檔案。
+
+- [x] 本機原生回歸 78/78，無 .env 的 Git 索引副本能安裝、建置、精簡依賴及準備 Seed。Docker 驗收獨立記錄，待 Linux VM 實測。

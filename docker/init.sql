@@ -1,0 +1,4 @@
+\getenv app_password APP_DB_PASSWORD
+CREATE ROLE recipehub_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
+ALTER DATABASE :"DBNAME" OWNER TO recipehub_app;
+ALTER SCHEMA public OWNER TO recipehub_app;
