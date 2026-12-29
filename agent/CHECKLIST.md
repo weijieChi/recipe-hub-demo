@@ -73,8 +73,8 @@ Co-authored-by: Codex <noreply@openai.com>
 
 ## P08 食譜 5 支
 
-- [ ] listRecipes、getRecipe 覆蓋搜尋、穩定分頁、隨機預設 12 筆不重複、隨機第二頁拒絕、三種作者顯示。訪客收藏為 false，會員批次取得狀態。
-- [ ] createRecipe、updateRecipe、deleteRecipe 驗證多行文字、HTTPS 圖片及清除、拒絕偽造來源。只有本人可寫，ADMIN 無例外。修改保留收藏，刪除級聯，併發刪帳不得新增孤兒食譜。
+- [x] listRecipes、getRecipe 覆蓋搜尋、穩定分頁、隨機預設 12 筆不重複、隨機第二頁拒絕、三種作者顯示。訪客收藏為 false，會員批次取得狀態。
+- [x] createRecipe、updateRecipe、deleteRecipe 驗證多行文字、HTTPS 圖片及清除、拒絕偽造來源。只有本人可寫，ADMIN 無例外。修改保留收藏，刪除級聯，併發刪帳不得新增孤兒食譜。
 
 ## P09 收藏與契約 4 支
 

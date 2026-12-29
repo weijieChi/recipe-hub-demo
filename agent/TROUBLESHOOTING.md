@@ -99,6 +99,11 @@
 - 出現 db.connect.retry 且未出現 server.listening。開發庫 recipehub 可連線，但 public 沒有資料表。確認空庫及初始 migration 後執行 npm run db:migrate，再啟動 dev。未 reset 或 Seed。
 - 監聽成功後依 server.listening 中的 swaggerUrl 開啟 /docs/。P10 前根路徑 / 回 404，/healthz 可確認服務狀態。
 
+### T14｜並行刪帳測試未觀察到等待 · 已解決
+
+- 首輪透過 pg_stat_activity 與 SQL 文字判斷阻塞，未及時觀察到等待。測試拋錯使刪帳回滾，未等待的新增請求留下單筆 fixture，後續 Seed 非空庫保護正確拒絕。
+- 核對建立時間及隨機名稱後，僅刪除 recipehub_test 內符合該 UUID、名稱且沒有收藏的單筆測試資料。改查 pg_locks 與 pg_blocking_pids，交易完成後等待 HTTP 請求再斷言。確認阻塞、401、無殘留，完整測試 66/66 通過。
+
 ## 新增紀錄範本
 
 只保留已脫敏的錯誤摘要。不得貼上完整連線字串、Cookie、Token、密碼、雜湊或環境檔。沒有驗證的推測須明確標註。

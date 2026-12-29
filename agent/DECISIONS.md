@@ -19,3 +19,4 @@
 | D13 | P05 實作 | 依使用者指示，Query DTO 採 z.object 忽略未宣告項目，已知欄位驗證失敗回 400。Body 採 z.strictObject。每支路由宣告單一成功狀態，註冊函式依中介層補上共用錯誤。未收藏及已收藏的 sort 例外留待 P09 依 API §4.6 核對。 |
 | D14 | P06 認證 | Swagger UI 維持整合 dev。Refresh 使用 PostgreSQL 毫秒精度判斷到期與延期，Cookie TTL 由 DB 剩餘秒數向下取整。Access JWT 由 Node.js 簽發，驗證時另查上游紀錄、會員與 Stamp。 |
 | D15 | P07 會員 | bcrypt 比對與雜湊在交易外完成，寫入前以 FOR UPDATE 鎖定同一會員並重驗 Stamp，再於同一交易更新密碼、Stamp 及撤銷所有登入。刪帳以本人 UUID 和 Stamp 限定單次刪除。 |
+| D16 | P08 食譜 | strpos 搭配 lower 做字面子字串搜尋。分頁及總數用 RepeatableRead，避免超出末頁時遺失總數。交易內 FOR KEY SHARE 確認作者仍存在，修改與刪除均以 ID、作者和 user 來源作為原子條件。 |
