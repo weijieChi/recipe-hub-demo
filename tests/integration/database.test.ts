@@ -9,7 +9,7 @@ import { loadConfig } from '../../src/config.js';
 import { startServer } from '../../src/server.js';
 import { createLogger } from '../../src/shared/logging/logger.js';
 import { createDatabase } from '../../src/shared/db/prisma.js';
-import { beforeAll, expect, it } from 'vitest';
+import { beforeAll, expect, it, vi } from 'vitest';
 import { checkSchema } from '../../src/shared/db/prisma.js';
 import { migrateTestDatabase } from '../db.js';
 
@@ -44,6 +44,7 @@ it('reads a PostgreSQL timestamp with an explicit +08 offset as UTC ISO', async 
 it('serves health only after readiness and drains on SIGTERM', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'recipe-server-'));
   const logger = createLogger('info', dir);
+  const info = vi.spyOn(logger, 'info');
   const config = loadConfig({
     ...process.env, NODE_ENV: 'test',
     APP_ORIGIN: 'http://localhost', JWT_SECRET: randomUUID(),
@@ -58,6 +59,12 @@ it('serves health only after readiness and drains on SIGTERM', async () => {
     await request(app).get('/healthz').expect(503);
     const running = await startServer({ app, config, state, db: client, logger }, signals);
     if (!running) throw new Error('Startup failed');
+    const address = running.server.address();
+    if (!address || typeof address === 'string') throw new Error('Missing TCP address');
+    const base = 'http://localhost:' + String(address.port);
+    expect(info).toHaveBeenCalledWith('server.listening', {
+      port: address.port, swaggerUrl: base + '/docs/', openApiUrl: base + '/openapi.json', healthUrl: base + '/healthz',
+    });
     await request(running.server).get('/healthz').expect(200);
     signals.emit('SIGTERM');
     await finished;

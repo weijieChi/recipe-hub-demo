@@ -94,6 +94,11 @@
 
 - 將 Repository 方法直接指定給 Service 時，typecheck 通過，ESLint unbound-method 提示可能失去 this。改為箭頭函式明確呼叫 users.remove，未停用規則。lint、typecheck 與會員整合測試通過。
 
+### T13｜npm run dev 未監聽 · 已解決
+
+- 出現 db.connect.retry 且未出現 server.listening。開發庫 recipehub 可連線，但 public 沒有資料表。確認空庫及初始 migration 後執行 npm run db:migrate，再啟動 dev。未 reset 或 Seed。
+- 監聽成功後依 server.listening 中的 swaggerUrl 開啟 /docs/。P10 前根路徑 / 回 404，/healthz 可確認服務狀態。
+
 ## 新增紀錄範本
 
 只保留已脫敏的錯誤摘要。不得貼上完整連線字串、Cookie、Token、密碼、雜湊或環境檔。沒有驗證的推測須明確標註。

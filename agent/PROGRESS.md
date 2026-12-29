@@ -90,3 +90,6 @@ P07 完成，等待下一階段指示。階段範圍見 [PLANS](PLANS.md)，驗�
 - A／B：依 D05、D15 實作 Users 三支 API，沿用 Access、同源、限流與清除 Cookie，Auth 共用密碼驗證、本人 DTO 和測試 fixture。OpenAPI 累計九支。未變更資料表及人類文件。
 - C：lint、typecheck、npm test（recipehub_test，11 檔 60/60）、build 通過。兩輪全套皆通過，第二輪將並行 Refresh 設為可延期並驗證舊 Stamp 無法建立登入。另驗證刪帳級聯、他人收藏、原作者 UUID 及同 Email 重註冊。
 - D：見 T12。P08 驗證新 UUID 無法編輯舊食譜，P10 確認無密碼會員的 INVALID_CREDENTIALS 不觸發自動刷新。本階段未實測瀏覽器。
+
+### P07 後續啟動診斷
+- server.listening 增加 Swagger UI、OpenAPI、健康檢查網址。開發庫已套用初始 migration，詳見 T13。npm run dev 實測三個網址與 Swagger 初始化腳本皆 HTTP 200。lint、typecheck、build 及 database.test.ts 16/16 通過。

@@ -76,7 +76,16 @@ export async function startServer(
     server.listen(config.PORT, '0.0.0.0');
     await once(server, 'listening');
     state.ready = true;
-    logger.info('server.listening', { port: config.PORT });
+    const address = server.address();
+    const port = address && typeof address !== 'string' ? address.port : config.PORT;
+    const origin = new URL(config.APP_ORIGIN);
+    if (config.NODE_ENV !== 'production' && origin.protocol === 'http:') origin.port = String(port);
+    logger.info('server.listening', {
+      port,
+      swaggerUrl: new URL('/docs/', origin).href,
+      openApiUrl: new URL('/openapi.json', origin).href,
+      healthUrl: new URL('/healthz', origin).href,
+    });
     return { server, shutdown };
   } catch {
     if (controller.signal.aborted) return;
